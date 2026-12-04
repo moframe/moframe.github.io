@@ -12,6 +12,8 @@
   updateLinks();
   mobile.addEventListener('change', updateLinks);
 
+  // The new homepage header scrolls away; native anchors need no spacer.
+  if (document.body.classList.contains('studio-home')) return;
   const id = location.hash.slice(1);
   if (!mobile.matches || !targets.has(id)) return;
   const target = document.getElementById(id);

@@ -1,0 +1,39 @@
+/* Rounded keycap-like actions, with a warm face and an orange lower edge. */
+:is(.button,.studio-home .studio-explore,.studio-section-heading>.studio-text-link){
+  --button-edge:#181c36;--button-side:#c84b23;
+  position:relative;isolation:isolate;
+  background:linear-gradient(180deg,#fffef3 0%,#fff0d5 48%,#ffdbad 100%);
+  color:var(--button-edge);border:2px solid var(--button-edge);border-radius:18px;
+  box-shadow:inset 0 2px 0 #fff, inset 0 -2px 0 #e5b778,
+    0 6px 0 var(--button-side),0 8px 0 1px var(--button-edge),0 13px 17px #11152e30;
+  font-family:var(--reading);font-weight:700;letter-spacing:.02em;
+  text-shadow:0 1px 0 #ffffff80;text-decoration:none;text-align:center;
+  transform:translateY(0);transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.button{max-width:100%;min-height:54px;line-height:1.6;padding:14px 26px;margin-bottom:9px;white-space:normal}
+:is(.button,.studio-home .studio-explore,.studio-section-heading>.studio-text-link):hover{
+  background:linear-gradient(180deg,#fffef9 0%,#fff3df 48%,#ffe4bf 100%);color:var(--button-edge);
+  transform:translateY(-3px);
+  box-shadow:inset 0 2px 0 #fff,inset 0 -2px 0 #e5b778,
+    0 9px 0 var(--button-side),0 11px 0 1px var(--button-edge),0 17px 22px #11152e38;
+}
+:is(.button,.studio-home .studio-explore,.studio-section-heading>.studio-text-link):active{
+  transform:translateY(5px);
+  background:linear-gradient(180deg,#fff0d1,#ffdaac);
+  box-shadow:inset 0 2px 4px #7a4b2520,0 1px 0 var(--button-side),
+    0 3px 0 1px var(--button-edge),0 5px 8px #11152e25;
+}
+:is(.button,.studio-home .studio-explore,.studio-section-heading>.studio-text-link):focus-visible{
+  outline:3px solid var(--button-edge);outline-offset:8px;
+  box-shadow:inset 0 2px 0 #fff,inset 0 -2px 0 #e5b778,
+    0 6px 0 var(--button-side),0 8px 0 1px var(--button-edge),0 0 0 6px #fff8ed;
+}
+@media(max-width:740px){
+  :is(.button,.studio-home .studio-explore,.studio-section-heading>.studio-text-link){border-radius:15px}
+  .button{padding:12px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+  :is(.button,.studio-home .studio-explore,.studio-section-heading>.studio-text-link){transition:none}
+  :is(.button,.studio-home .studio-explore,.studio-section-heading>.studio-text-link):hover{transform:none}
+}
