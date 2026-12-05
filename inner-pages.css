@@ -442,7 +442,14 @@ details[open]>summary .disclosure-mark{transform:rotate(45deg)}
 .case-details>summary{border-color:var(--line)}
 .case-detail-copy{padding-top:22px}.case-detail-copy>p{font-size:16px;line-height:1.95}
 .page-client-work .client-card .publication-note{display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap;background:transparent;color:var(--ink);padding:23px 0;margin-block:26px;border-block:1px solid var(--line)}
-.page-client-work .client-card .publication-note>span{background:#f2cc55;color:var(--ink);border-radius:999px;padding:7px 13px;font-size:13px;white-space:nowrap}
+.page-client-work .client-card .publication-note > span {
+  background: #e1edf8;
+  color: #1b2540;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font: 700 16px/1.5 var(--body-reading);
+  white-space: nowrap;
+}
 .page-client-work .publication-note>p{margin:0;line-height:1.9}
 @media(hover:hover){
   .page-services .offer-card:hover{transform:translateY(-5px);box-shadow:inset 0 1px 0 #ffffff70,0 5px 0 #202b3812,0 25px 35px #202b3829}
