@@ -775,7 +775,7 @@ html[lang=en] .has-contact-art .contact-copy-panel h1 {
   .page-portfolio .collection-copy nav { gap: 8px; }
   .page-portfolio .collection-copy nav a {
     display: grid;
-    grid-template-columns: 52px minmax(0, 1fr) 16px;
+    grid-template-columns: 52px minmax(0, max-content) 16px;
     align-items: center;
     gap: 8px;
     min-height: 66px;
@@ -844,9 +844,15 @@ html[lang=en] .has-contact-art .contact-copy-panel h1 {
 
   .page-services .offer-work-link > span {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 12px;
+    grid-template-columns: minmax(0, max-content) 13px;
+    justify-content: start;
+    gap: 8px;
     min-height: 50px;
+  }
+  .page-about .creator-work-sample > span {
+    align-items: center;
+    justify-content: start;
+    gap: 8px;
   }
   .page-services .offer-work-link small { display: none; }
   .page-portfolio .collection-link-label,
@@ -861,5 +867,5 @@ html[lang=en] .has-contact-art .contact-copy-panel h1 {
 }
 
 @media (max-width: 360px) {
-  .page-portfolio .collection-copy nav a { grid-template-columns: 42px minmax(0, 1fr) 16px; padding-inline: 8px; }
+  .page-portfolio .collection-copy nav a { grid-template-columns: 42px minmax(0, max-content) 16px; padding-inline: 8px; }
 }
