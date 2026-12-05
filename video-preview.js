@@ -14,6 +14,25 @@
   const enabled = () => !reducedMotion.matches && !connection?.saveData;
   const frame = card => card.querySelector('.preview-frame') || card;
   const owners = new Map(cards.map(card => [frame(card), card]));
+  const portraitBackdrop = (card, force = false) => {
+    if (!card.closest('.page-content')) return;
+    const target = frame(card);
+    const poster = target.querySelector('img:not(.preview-backdrop)');
+    if (!poster) return;
+    if (!poster.complete && !force) poster.addEventListener('load', () => portraitBackdrop(card), {once:true});
+    const portrait = force || card.classList.contains('work-portrait') || card.dataset.portrait === 'true' || poster.naturalHeight > poster.naturalWidth;
+    if (!portrait) return;
+    target.classList.add('portrait-preview');
+    card.classList.add('portrait-preview');
+    if (target.querySelector('.preview-backdrop')) return;
+    const backdrop = poster.cloneNode(false);
+    backdrop.className = 'preview-backdrop';
+    backdrop.alt = '';
+    backdrop.setAttribute('aria-hidden','true');
+    backdrop.removeAttribute('id');
+    target.prepend(backdrop);
+  };
+  cards.forEach(card => portraitBackdrop(card));
   const prepare = (card, mobile) => {
     const source = mobile ? card.dataset.mobilePreview : card.dataset.preview;
     if (!source || !/^assets\/preview-[a-z0-9-]+\.mp4(?:\?v=\d+)?$/.test(source)) return null;
@@ -27,6 +46,9 @@
       video.setAttribute('aria-hidden', 'true');
       video.disablePictureInPicture = true;
       frame(card).append(video);
+      video.addEventListener('loadedmetadata', () => {
+        if (video.videoHeight > video.videoWidth) portraitBackdrop(card, true);
+      });
       videos.set(card, video);
       video.addEventListener('ended', () => { if (active === card) stop(); });
       video.addEventListener('error', () => {

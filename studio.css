@@ -227,3 +227,45 @@ html[lang=ja] .studio-directory-secondary a{
   .studio-contact a .studio-contact-action{display:inline-flex;align-items:center;justify-content:center;justify-self:start;min-height:46px;padding:11px 18px;border:1px solid #fff;border-radius:6px;background:var(--paper);color:var(--ink);font:700 14px/1.6 var(--reading);letter-spacing:.02em}
 }
 @media(prefers-reduced-motion:reduce){.studio-contact a{transition:none}.studio-contact a:active{transform:none}}
+/* Equal-height title bands: a character wave above the horizontal marquee. */
+.studio-home{--studio-band-size:clamp(180px,13vw,250px)}
+.studio-home .studio-intro,.studio-home .studio-motion{height:var(--studio-band-size);min-height:0;padding-block:0;display:flex;align-items:center;overflow:hidden}
+.studio-home .studio-message,.studio-home:lang(en) .studio-message{width:100%;max-width:1600px;margin:0 auto;font-size:clamp(44px,5.3vw,100px);line-height:1.2}
+.studio-home:lang(en) .studio-message{font-size:clamp(32px,4.4vw,84px)}
+.studio-intro-word{display:inline-block;white-space:nowrap}
+.studio-intro-char{display:inline-block;animation:studio-intro-wave 4.8s ease-in-out infinite;will-change:transform}
+.studio-intro-char-0{animation-delay:0.00s}
+.studio-intro-char-1{animation-delay:0.09s}
+.studio-intro-char-2{animation-delay:0.18s}
+.studio-intro-char-3{animation-delay:0.27s}
+.studio-intro-char-4{animation-delay:0.36s}
+.studio-intro-char-5{animation-delay:0.45s}
+.studio-intro-char-6{animation-delay:0.54s}
+.studio-intro-char-7{animation-delay:0.63s}
+.studio-intro-char-8{animation-delay:0.72s}
+.studio-intro-char-9{animation-delay:0.81s}
+.studio-intro-char-10{animation-delay:0.90s}
+.studio-intro-char-11{animation-delay:0.99s}
+.studio-intro-char-12{animation-delay:1.08s}
+.studio-intro-char-13{animation-delay:1.17s}
+.studio-intro-char-14{animation-delay:1.26s}
+.studio-intro-char-15{animation-delay:1.35s}
+.studio-intro-char-16{animation-delay:1.44s}
+.studio-intro-char-17{animation-delay:1.53s}
+.studio-intro-char-18{animation-delay:1.62s}
+.studio-intro-char-19{animation-delay:1.71s}
+.studio-intro-char-20{animation-delay:1.80s}
+.studio-intro-char-21{animation-delay:1.89s}
+.studio-intro-char-22{animation-delay:1.98s}
+.studio-intro-char-23{animation-delay:2.07s}
+.studio-intro-char-24{animation-delay:2.16s}
+.studio-intro-char-25{animation-delay:2.25s}
+.studio-intro-char-26{animation-delay:2.34s}
+.studio-intro-char-27{animation-delay:2.43s}
+.studio-intro-char-28{animation-delay:2.52s}
+.studio-intro-char-29{animation-delay:2.61s}
+.studio-intro-char-30{animation-delay:2.70s}
+.studio-intro-char-31{animation-delay:2.79s}
+@keyframes studio-intro-wave{0%,30%,100%{transform:translateY(0) rotate(0)}10%{transform:translateY(-.12em) rotate(-2deg)}18%{transform:translateY(.025em) rotate(.8deg)}}
+@media(max-width:740px){.studio-home .studio-message{font-size:clamp(30px,8.4vw,48px);line-height:1.3}.studio-home:lang(en) .studio-message{font-size:clamp(24px,6.6vw,36px);line-height:1.3}}
+@media(prefers-reduced-motion:reduce){.studio-intro-char{animation:none;will-change:auto}}
