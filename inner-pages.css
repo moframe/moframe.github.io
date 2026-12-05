@@ -212,11 +212,97 @@ body:is(.page-about,.page-services,.page-client-work){background:var(--orange-br
 .disclosure-mark{display:inline-grid;place-items:center;width:32px;height:32px;flex:0 0 32px;border:1px solid currentColor;border-radius:50%;font:400 25px/1 Arial,sans-serif;transition:transform .2s}
 details[open]>summary .disclosure-mark{transform:rotate(45deg)}
 :is(.offer-details,.case-details)>summary:focus-visible,.creator-milestone>summary:focus-visible{outline:3px solid currentColor;outline-offset:5px;border-radius:4px}
-.offer-detail-copy{padding-top:24px;color:inherit}
-.offer-detail-copy>h3{font:700 14px/1.7 var(--reading);margin:0 0 10px}
-.offer-detail-copy>ul{display:flex;flex-wrap:wrap;list-style:none;gap:8px 16px;padding:0;margin:0 0 24px;font:400 14px/1.8 var(--reading)}
-.offer-detail-copy>ul li{border-bottom:1px solid currentColor;padding-bottom:4px}
-.offer-detail-copy .offer-point h3{font-size:23px}.offer-detail-copy .offer-fit{margin-bottom:0}
+.offer-summary-close,
+.offer-details[open] .offer-summary-open {
+  display: none;
+}
+.offer-details[open] .offer-summary-close {
+  display: inline;
+}
+.offer-detail-copy {
+  container-type: inline-size;
+  margin-top: 18px;
+  padding: clamp(15px, 2vw, 28px);
+  border-radius: 18px;
+  background: #faf9f6;
+  color: #202b38;
+}
+.offer-detail-copy :is(p, ul, ol, h3) {
+  margin: 0;
+  color: inherit;
+}
+.offer-story-heading > p,
+.offer-story-stage {
+  color: #983b1c;
+  font: 700 13px/1.5 var(--reading);
+}
+.offer-story-heading h3 {
+  margin-top: 6px;
+  font: 750 clamp(19px, 1.45vw, 24px)/1.55 var(--reading);
+}
+.offer-detail-copy .offer-story {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 12px;
+  margin-top: 16px;
+  padding: 0;
+  list-style: none;
+}
+.offer-story-image {
+  display: block;
+  aspect-ratio: 1;
+  margin-bottom: 9px;
+  border-radius: 10px;
+  background: #edf0f3 var(--offer-comic) var(--scene-x, 0%) var(--scene-y, 0%) / 200% 200% no-repeat;
+}
+#short-pr { --offer-comic: url('assets/service-comic-shorts.webp'); }
+#mv-asmr { --offer-comic: url('assets/service-comic-mv.webp'); }
+#character-images { --offer-comic: url('assets/service-comic-character.webp'); }
+#print-design { --offer-comic: url('assets/service-comic-print.webp'); }
+.offer-story li:nth-child(even) { --scene-x: 100%; }
+.offer-story li:nth-child(n+3) { --scene-y: 100%; }
+.offer-story p {
+  margin-top: 3px;
+  font: 500 15px/1.65 var(--reading);
+}
+.offer-detail-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 17px 25px;
+  margin-top: 21px;
+  padding-top: 19px;
+  border-top: 1px solid #202b3826;
+}
+.offer-detail-columns h3 {
+  margin-bottom: 7px;
+  font: 750 17px/1.5 var(--reading);
+}
+.offer-detail-columns :is(ul, p),
+.offer-detail-copy .offer-detail-option {
+  font: 500 16px/1.75 var(--reading);
+}
+.offer-detail-columns ul {
+  display: grid;
+  gap: 3px;
+  padding-inline-start: 1.15em;
+  list-style: disc;
+}
+.offer-detail-columns li::marker { color: #983b1c; }
+.offer-detail-copy .offer-detail-option {
+  margin-top: 16px;
+  padding: 10px 13px;
+  border-radius: 8px;
+  background: #edf1f6;
+}
+@container (min-width: 490px) {
+  .offer-detail-copy .offer-story { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 901px) {
+  .offer-card:nth-child(odd):has(.offer-details[open]) + .offer-card:not(:has(.offer-details[open])),
+  .offer-card:nth-child(odd):not(:has(.offer-details[open])):has(+ .offer-card .offer-details[open]) {
+    align-self: start;
+  }
+}
 .page-about .creator-profile{background:transparent;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);padding:65px 4%;gap:7%;align-items:start}
 .page-about .creator-profile .creator-intro>p:not(.eyebrow){color:var(--ink)}
 .creator-profile .creator-intro>.eyebrow{font:400 24px/1.4 var(--display);color:var(--ink);letter-spacing:-.03em}
@@ -476,28 +562,31 @@ html[lang=en] .page-content :is(p,h1,h2,h3,h4,dt,dd,li){word-break:normal;overfl
 }
 .page-contact.has-contact-art .contact-inner{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:760px;padding:42px 4%;gap:5%;border-radius:30px;overflow:hidden;background:#152434 url('assets/contact-neon-studio.webp') left center/cover no-repeat;box-shadow:0 18px 35px #202b3828}
 .page-contact.has-contact-art .contact-copy-panel {
-  --contact-text: #e1edf8;
-  --contact-heading: #fff8ef;
+  --contact-text: #f1f5fb;
+  --contact-heading: #fffaf4;
   --contact-highlight: #a6d9ff;
   color: var(--contact-text);
+  align-self: center;
   background:
-    radial-gradient(ellipse at top right, #3f80af38, transparent 65%),
-    linear-gradient(150deg, #132841f7, #0b182bf5 78%);
+    radial-gradient(ellipse at top right, #3f80af26, transparent 65%),
+    linear-gradient(150deg, #172e49, #0e1d31 78%);
   border-radius: 24px;
   padding: 38px;
   box-shadow: 0 18px 38px #07121f60;
 }
-.page-contact.has-contact-art .contact-copy-panel > .eyebrow {
-  color: var(--contact-highlight);
-  text-wrap: balance;
-}
 .has-contact-art .contact-copy-panel h1,
-html[lang=en] .has-contact-art .contact-copy-panel h1,
-.has-contact-art .contact-copy-panel .estimate strong {
+html[lang=en] .has-contact-art .contact-copy-panel h1 {
   color: var(--contact-heading);
+  font-weight: 780;
+  letter-spacing: 0;
 }
 .has-contact-art .contact-copy-panel :is(.contact-description, .estimate, .contact-login-note) {
   color: var(--contact-text);
+}
+.has-contact-art .contact-copy-panel .estimate strong {
+  color: var(--contact-heading);
+  font-size: 1.04em;
+  font-weight: 750;
 }
 .has-contact-art .contact-action .button:focus-visible {
   outline-color: var(--contact-highlight);
@@ -505,7 +594,7 @@ html[lang=en] .has-contact-art .contact-copy-panel h1,
 @media(max-width:740px){
   .page-contact.has-contact-art .contact-inner{display:flex;flex-direction:column;gap:0;min-height:0;padding:0;border-radius:24px;background:#132841}
   .page-contact.has-contact-art .contact-inner::before{content:"";display:block;width:100%;aspect-ratio:1828/860;background:url('assets/contact-neon-studio.webp') center/cover no-repeat;flex-shrink:0}
-  .page-contact.has-contact-art .contact-copy-panel{padding:28px 22px;border-radius:0;box-shadow:none}
+  .page-contact.has-contact-art .contact-copy-panel{align-self:stretch;padding:28px 22px;border-radius:0;box-shadow:none}
   .contact-copy-panel h1{font-size:clamp(21px,6.1vw,28px);line-height:1.55}
   html[lang=en] .contact-copy-panel h1{font-size:clamp(24px,6.2vw,28px);line-height:1.55}
 }
