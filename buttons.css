@@ -13,7 +13,7 @@
 }
 .button{max-width:100%;min-height:54px;line-height:1.7;padding:14px 26px;margin-bottom:6px;white-space:normal}
 .studio-home .studio-explore{--button-top:#4455e8;--button-face:#3548e8;--button-base:#202a97;--button-border:#ffffff50}
-:is(.studio-section-heading>.studio-text-link,.commission-contact .button,.contact-inner .button,.about-copy .button){--button-top:#fffdf7;--button-face:#fff1da;--button-label:#181c36;--button-base:#c6aa88;--button-border:#ffffff80}
+:is(.services-opening-actions .button,.studio-section-heading>.studio-text-link,.commission-contact .button,.contact-inner .button,.about-copy .button){--button-top:#fffdf7;--button-face:#fff1da;--button-label:#181c36;--button-base:#c6aa88;--button-border:#ffffff80}
 :is(.button,.studio-home .studio-explore,.studio-section-heading>.studio-text-link):hover{
   background:linear-gradient(180deg,var(--button-top),var(--button-face));color:var(--button-label);
   transform:translateY(-2px);filter:brightness(1.07);
