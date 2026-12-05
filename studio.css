@@ -398,7 +398,8 @@ html[lang=ja] .studio-directory-secondary a{
   .site-header .main-nav.is-open .studio-nav-label > span + span { display: none; }
 }
 
-.mobile-link-mark { display: none; }
+.mobile-link-mark,
+.mobile-youtube-mark { display: none; }
 
 @media (max-width: 740px) {
   .preview-ready::after { display: none; }
@@ -408,6 +409,34 @@ html[lang=ja] .studio-directory-secondary a{
     font-size: 1.24em;
     line-height: .85;
     font-weight: 700;
+  }
+  .mobile-link-mark-extra,
+  .mobile-youtube-mark { margin-inline-start: .35em; }
+  .mobile-youtube-mark { display: inline; }
+  .site-footer .social-links a:has(> .mobile-youtube-mark) { position: relative; }
+  .site-footer .social-links .mobile-youtube-mark {
+    position: absolute;
+    inset: 3px 3px auto auto;
+    margin: 0;
+    font-size: 11px;
+    line-height: 1;
+  }
+  .breadcrumb > a:has(> .mobile-link-mark) + span[aria-hidden="true"] { display: none; }
+  body:not(.studio-home) a.map-return > .mobile-link-mark { display: inline; margin: 0; }
+  .page-content .button > span[aria-hidden]:has(> .mobile-link-mark) { display: inline; margin-inline-start: .35em; }
+  .page-content .button .mobile-link-mark { display: inline; }
+  .page-sitemap .picture-link > .picture-arrow {
+    display: block;
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: 10px;
+    transform: translateY(-50%);
+    font-size: 16px;
+    line-height: 1;
+  }
+  .studio-home .studio-contact .studio-contact-action > .mobile-link-mark {
+    display: inline;
+    font: 700 1.24em/.85 var(--reading);
   }
 
   .studio-home .studio-project-image:not(.is-portrait) .hover-preview {
