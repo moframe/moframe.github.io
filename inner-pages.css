@@ -385,7 +385,7 @@ html[lang=en] body:not(.studio-home){--body-reading:Arial,Helvetica,sans-serif}
 .page-portfolio .collection-copy{display:flex;flex-direction:column;flex:1}
 .page-portfolio .collection-copy nav{margin-top:auto;min-height:225px}
 .page-portfolio .collection-display-word{font-size:clamp(30px,2.8vw,50px)}
-.page-portfolio .collection-preview{--media-corner:26px;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:var(--media-corner) var(--media-corner) 0 0;clip-path:inset(0 round var(--media-corner) var(--media-corner) 0 0);isolation:isolate}
+.page-portfolio .collection-card:nth-child(n) .collection-preview{--media-corner:26px;position:relative;aspect-ratio:16/9;flex-shrink:0;overflow:hidden;border-radius:var(--media-corner) var(--media-corner) 0 0;clip-path:inset(0 round var(--media-corner) var(--media-corner) 0 0);isolation:isolate}
 .page-portfolio .collection-preview>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .page-content .hover-preview{inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);object-fit:cover;object-position:50% 35%;background:transparent;border:0;outline:0}
 .page-content .preview-playing>img:not(.preview-backdrop),.page-content .preview-playing .preview-frame>img:not(.preview-backdrop){opacity:0}
@@ -405,3 +405,25 @@ html[lang=en] body:not(.studio-home){--body-reading:Arial,Helvetica,sans-serif}
 .page-about .about-inner{border:0;border-radius:30px;overflow:hidden;box-shadow:0 5px 0 #202b380c,0 18px 30px #202b3820}
 @media(min-width:741px){.about-photo{position:relative;display:block;min-height:620px}.about-photo img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover}}
 @media(max-width:740px){.page-about .about-inner{border-radius:24px}}
+.page-client-work .page-content>.page-heading{background:#f8f4ec;color:#202b38}
+.page-client-work .page-content>.page-heading .eyebrow{color:#bc4016}
+/* Real medium weights keep Japanese copy from receding behind display type. */
+@font-face{font-family:"Moframe Noto Sans JP";src:url("assets/fonts/Moframe-NotoSansJP-Services.woff2") format("woff2");font-style:normal;font-weight:400 800;font-display:swap}
+html[lang=ja] .page-services{--body-reading:"Moframe Noto Sans JP","Noto Sans JP",Meiryo,sans-serif;--reading:var(--body-reading)}
+.page-services .offer-card .offer-title .eyebrow{font-size:22px;line-height:1.4;letter-spacing:-.025em;margin-bottom:15px}
+.page-services .offer-card .offer-title h2{font-family:var(--reading);font-size:32px;line-height:1.5;letter-spacing:.01em;font-weight:750;text-wrap:balance}
+.page-services .offer-card>p.offer-description{font-size:19px;font-weight:500;line-height:1.85;letter-spacing:.015em;max-width:34em}
+.page-services .offer-promise{display:block;font-size:22px;font-weight:650;line-height:1.65;margin-bottom:10px;text-wrap:pretty}
+.page-services .services-intro-card .eyebrow{font-size:25px;line-height:1.4;margin-bottom:18px}
+.page-services .services-intro-card h1{font-family:var(--reading);font-weight:750;line-height:1.5;letter-spacing:.01em}
+.page-services .services-intro-card .services-lead{font-size:21px;line-height:1.7;font-weight:650;max-width:27em}
+.page-services .services-intro-card .page-intro{font-size:19px;font-weight:500;line-height:1.9;letter-spacing:.015em;max-width:30em}
+.page-services .services-opening-actions>span{font-size:16px;font-weight:500;color:#202b38}
+.page-services .text-unit{display:inline-block;max-width:100%;white-space:nowrap}
+.page-services .services-intro-card .page-intro{text-wrap:pretty}
+.page-services .offer-description,.page-services .offer-promise{text-wrap:balance}
+@media(max-width:740px){
+  .page-services .offer-card .offer-title .eyebrow{font-size:18px;margin-bottom:13px}.page-services .offer-card .offer-title h2{font-size:27px}
+  .page-services .offer-card>p.offer-description{font-size:18px;line-height:1.85}.page-services .offer-promise{font-size:21px;line-height:1.7}
+  .page-services .services-intro-card .eyebrow{font-size:22px}.page-services .services-intro-card .services-lead{font-size:21px}.page-services .services-intro-card .page-intro{font-size:18px}
+}
