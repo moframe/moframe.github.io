@@ -208,3 +208,4 @@ html[lang=ja] .studio-directory-secondary a{
   .studio-home .studio-reel .showreel{position:absolute;inset:0;height:100%}
   .studio-home .studio-reel-screen video{object-fit:contain}
 }
+@media(max-width:740px){.studio-home .studio-project-image .studio-play{display:none}}
