@@ -330,6 +330,8 @@ html[lang=ja] .studio-directory-secondary a{
 .studio-about-display, .studio-card-arrow { display: none; }
 
 @media (max-width: 740px) {
+  .preview-ready::after { display: none; }
+
   .site-header > .language-switch {
     font-size: clamp(14px, 3.8vw, 16px);
     font-weight: 600;
@@ -441,13 +443,15 @@ html[lang=ja] .studio-directory-secondary a{
     align-self: flex-start;
     padding-bottom: 5px;
   }
+  .studio-home .studio-route:is(:hover, :focus-visible) .studio-route-word {
+    transform: none;
+  }
   .studio-home .studio-card-arrow {
     display: inline-block;
     margin-inline-start: .42em;
     font-size: .82em;
     font-weight: 400;
   }
-  .studio-home .studio-contact-action { text-decoration: underline; text-underline-offset: .28em; }
 }
 
 @media (max-width: 370px) {
