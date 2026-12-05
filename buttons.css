@@ -35,3 +35,31 @@
   :is(.button,.studio-home .studio-explore,.studio-section-heading>.studio-text-link){transition:none}
   :is(.button,.studio-home .studio-explore,.studio-section-heading>.studio-text-link):hover{transform:none}
 }
+/* Soft tactile surfaces and a spring-like response for inquiry actions. */
+:is(.services-opening-actions,.about-copy,.contact-action,.commission-contact-action) .button{
+  --creative-face:var(--paper);--creative-edge:#d7cbbc;
+  display:inline-flex;align-items:center;justify-content:center;gap:0;
+  min-height:64px;padding:17px 28px;overflow:hidden;isolation:isolate;
+  border:1px solid #ffffff90;border-radius:20px;background:linear-gradient(155deg,#ffffff85,transparent 56%),var(--creative-face);color:var(--ink);
+  box-shadow:inset 0 1px 0 #ffffffd9,inset 0 -3px 7px #202b380d,0 4px 0 var(--creative-edge),0 12px 22px #202b3826;
+  text-shadow:none;font:700 17px/1.6 var(--reading);letter-spacing:.025em;
+  transform:translateY(0) rotate(0);filter:none;transition:transform .22s cubic-bezier(.2,.8,.2,1.2),box-shadow .22s;
+}
+:is(.about-copy,.contact-action) .button{--creative-face:var(--orange-bright);--creative-edge:#c96f45}
+:is(.services-opening-actions,.about-copy,.contact-action,.commission-contact-action) .button::before{
+  content:"";position:absolute;inset:1px 1px auto;z-index:-1;height:42%;border-radius:inherit;background:linear-gradient(180deg,#ffffff30,transparent);pointer-events:none;
+}
+:is(.services-opening-actions,.about-copy,.contact-action,.commission-contact-action) .button::after{content:none}
+@media(hover:hover){
+  :is(.services-opening-actions,.about-copy,.contact-action,.commission-contact-action) .button:hover{background:linear-gradient(155deg,#ffffff85,transparent 56%),var(--creative-face);color:var(--ink);filter:none;transform:translateY(-3px) rotate(-.6deg);box-shadow:inset 0 1px 0 #ffffffd9,inset 0 -3px 7px #202b380d,0 6px 0 var(--creative-edge),0 16px 26px #202b382e}
+}
+:is(.services-opening-actions,.about-copy,.contact-action,.commission-contact-action) .button:active{background:linear-gradient(155deg,#ffffff60,transparent 56%),var(--creative-face);box-shadow:inset 0 2px 5px #202b3812,0 1px 0 var(--creative-edge),0 4px 10px #202b3820;transform:translateY(3px);filter:none}
+:is(.services-opening-actions,.about-copy,.contact-action,.commission-contact-action) .button:focus-visible{outline:2px solid var(--ink);outline-offset:5px;box-shadow:0 0 0 3px var(--paper)}
+@media(max-width:740px){
+  :is(.services-opening-actions,.about-copy,.contact-action,.commission-contact-action) .button{min-height:58px;padding:14px 22px;gap:0;font-size:15px;border-radius:17px}
+}
+@media(max-width:360px){:is(.services-opening-actions,.about-copy,.contact-action,.commission-contact-action) .button{padding-inline:18px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){
+  :is(.services-opening-actions,.about-copy,.contact-action,.commission-contact-action) .button{transition:none}
+  :is(.services-opening-actions,.about-copy,.contact-action,.commission-contact-action) .button:hover{transform:none}
+}

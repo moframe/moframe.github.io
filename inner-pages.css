@@ -148,3 +148,49 @@ body:not(.studio-home) .site-footer .footer-bottom{color:var(--paper);font-size:
 @media(max-width:740px){.offer-grid{gap:28px}.offer-card{padding:0 22px 28px}.offer-evidence{margin:0 -22px}.offer-work-link{gap:0;font-size:14px}.offer-work-link>img{height:auto;max-height:none;aspect-ratio:16/9}.offer-work-link>span{padding:14px 22px;flex-wrap:wrap;gap:5px 12px}.offer-secondary-link,.offer-option{margin-inline:22px}.offer-title{margin-top:26px}.offer-title h2{font-size:26px}.offer-title .eyebrow{font-size:22px}.offer-point{padding:20px 0 0}.offer-point h3{font-size:22px}.offer-card>ul{font-size:14px;gap:8px 14px}.offer-work-link>img.offer-character-art,#print-design .offer-work-link>img{padding:15px 0;aspect-ratio:4/3}.offer-shortcuts{gap:12px}.offer-shortcuts a,.offer-shortcuts a:nth-child(2),.offer-shortcuts a:nth-child(n+3){border:1px solid #ffffff80;min-height:58px}}
 @media(prefers-reduced-motion:reduce){.offer-work-link>img,.offer-shortcuts a{transition:none}.offer-shortcuts a:hover{transform:none}}
 .offer-card>.offer-secondary-link,.offer-card>.offer-option{margin:18px 0 0}
+/* Artwork carries the color; long-form copy uses quiet reading surfaces. */
+body:is(.page-about,.page-services,.page-client-work){background:var(--orange-bright);color:var(--ink)}
+.page-services .services-heading,.page-client-work .page-heading{background:var(--orange-bright);color:var(--ink);border:0}
+.page-services .services-heading>.eyebrow,.page-client-work .page-heading>.eyebrow{color:var(--ink)}
+.page-services .offer-card{background:var(--paper);color:var(--ink);border-top:5px solid var(--orange-bright)}
+.page-services .offer-card:nth-child(2){background:var(--paper);border-top-color:var(--blue)}
+.page-services .offer-card:nth-child(3){background:var(--paper)}
+.page-services .offer-title .eyebrow{color:var(--orange)}
+.page-services .offer-card:nth-child(2) .offer-title .eyebrow{color:#3d4c91}
+.page-services .offer-point{border-top:1px solid var(--line)}
+.page-services .commission-flow{background:var(--paper);color:var(--ink);border-top:8px solid var(--blue)}
+.page-services .commission-flow .eyebrow,.page-services .step-number{color:var(--orange)}
+.page-services .commission-steps>li{border-top:1px solid var(--line)}
+.page-client-work .project-overview-card{background:var(--mist);color:var(--ink)}
+.page-client-work .project-overview-card:hover,.page-client-work .project-overview-card:focus-visible{background:var(--ink);color:var(--paper)}
+.about-inner{padding:0;gap:0;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:stretch;background:var(--paper);color:var(--ink)}
+.about-photo{display:flex;flex-direction:column;justify-content:center;align-items:stretch;max-width:none;width:100%;padding:0;margin:0;background:var(--mist);border:0;border-radius:0;transform:none;box-shadow:none}
+.about-photo img{display:block;width:100%;height:clamp(440px,45vw,680px);max-height:none;object-fit:cover;object-position:50% 55%;border:0;border-radius:0}
+.about-photo .photo-caption{position:static;display:block;inset:auto;padding:24px 32px 30px;background:transparent;color:var(--ink);text-align:left;font:700 clamp(20px,1.65vw,26px)/1.6 var(--reading);letter-spacing:.015em}
+.about-photo .photo-caption::before{content:"";display:block;width:42px;height:3px;margin-bottom:12px;background:var(--orange-bright)}
+.about-copy{padding:44px 8%;align-self:center;min-width:0;color:var(--ink)}
+.about-copy .eyebrow{color:var(--orange);font-size:clamp(24px,2.6vw,38px)}
+.about-copy h1,.about-copy h1 span{color:var(--ink);font-size:clamp(30px,3vw,45px)}
+.about-copy>p:not(.eyebrow){color:var(--ink);line-height:1.95}
+.about-signature{font:400 27px/1.5 var(--display);font-style:normal;letter-spacing:-.045em;color:var(--ink);margin-top:28px}
+.about-signature>span{font:400 14px/1.8 var(--reading);letter-spacing:.015em;color:var(--muted);margin-top:4px}
+.creator-background{background:var(--mist);color:var(--ink)}
+.creator-background dt>span[aria-hidden]{display:none}
+.client-card .ad-image{background:var(--mist);color:var(--ink);padding:46px 8%;gap:22px}
+.client-card .ad-image img{display:block;width:100%;max-width:460px;max-height:none;height:auto;box-shadow:0 16px 38px #202b3824}
+.client-card .ad-image>span{font:700 14px/1.7 var(--reading);color:var(--ink);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:5px}
+.page-contact.has-contact-art .page-content{background:var(--mist);color:var(--ink)}
+.page-contact.has-contact-art .contact-inner{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);min-height:760px;padding:54px 5%;gap:6%;position:relative;isolation:isolate;background:var(--mist) url('assets/portfolio-sword-dance-painted.png') 35% center/cover no-repeat}
+.contact-copy-panel{grid-column:2;background:#f8f4ecf7;color:var(--ink);padding:36px 38px;text-align:left;min-width:0}
+.contact-copy-panel>.eyebrow{font:400 clamp(21px,2vw,30px)/1.4 var(--display);letter-spacing:-.045em;color:var(--blue);margin-bottom:25px}
+.contact-copy-panel h1,html[lang=en] .contact-copy-panel h1{font:700 clamp(30px,3.25vw,50px)/1.55 var(--reading);letter-spacing:.015em;color:var(--ink);margin:0 0 22px}
+.contact-copy-panel :is(.contact-description,.estimate,.contact-login-note){color:var(--ink);font-size:16px;line-height:1.9;margin-inline:0}
+.contact-copy-panel .contact-action{margin-top:24px}.contact-copy-panel .contact-action .button{font-size:16px;padding-inline:22px}
+.contact-copy-panel .contact-login-note{font-size:14px;margin-top:14px}
+@media(max-width:1000px){.about-copy{padding:34px 7%}.about-copy h1,.about-copy h1 span{font-size:32px}.page-contact.has-contact-art .contact-inner{gap:4%;padding:35px 4%;grid-template-columns:minmax(0,.65fr) minmax(0,1fr)}.contact-copy-panel{padding:30px}}
+@media(max-width:740px){
+  .about-inner{grid-template-columns:1fr;padding:0;gap:0}.about-photo{order:0;width:100%;max-width:none}.about-photo img{height:clamp(360px,115vw,490px);max-height:none}.about-photo .photo-caption{padding:22px;font-size:22px}.about-copy{order:1;padding:30px 22px}.about-copy .eyebrow{font-size:27px}.about-copy h1,.about-copy h1 span{font-size:30px}.about-signature{font-size:25px}
+  .client-card .ad-image{padding:28px 22px;gap:20px}.client-card .ad-image img{max-width:360px}
+  .page-contact.has-contact-art .contact-inner{display:block;min-height:0;padding:270px 18px 22px;background-size:auto 330px;background-position:35% top;background-color:var(--mist)}
+  .contact-copy-panel{padding:28px 22px;background:var(--paper)}.contact-copy-panel>.eyebrow{font-size:23px;margin-bottom:22px}.contact-copy-panel h1,html[lang=en] .contact-copy-panel h1{font-size:30px}.contact-copy-panel .contact-description br{display:none}.contact-copy-panel .contact-action .button{font-size:14px;padding-inline:16px;gap:10px}.contact-copy-panel .contact-login-note{font-size:14px}
+}
