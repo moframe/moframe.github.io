@@ -3,23 +3,27 @@
   z-index: 40;
   right: 22px;
   bottom: 22px;
-  width: min(520px, calc(100% - 44px));
+  width: min(540px, calc(100% - 44px));
   max-height: calc(100dvh - 44px);
   overflow: auto;
   padding: 0 24px 16px;
   border-radius: 26px;
   background: var(--paper);
   color: var(--ink);
-  box-shadow: 0 6px 0 #181c3638, 0 18px 42px #181c3650;
+  font-family: var(--body-reading, var(--reading, var(--sans)));
+  box-shadow: 5px 5px 0 var(--orange-bright), 0 18px 42px #181c3650;
 }
 
 .analytics-banner h2 {
   position: relative;
   margin: 0 -24px 16px;
-  padding: 17px 70px 17px 24px;
-  background: #3548e8;
+  min-height: 87px;
+  display: grid;
+  align-items: center;
+  padding: 15px 104px 15px 24px;
+  background: #181c36;
   color: #fff8ed;
-  font-size: 24px;
+  font-size: 27px;
   font-weight: 800;
   line-height: 1.4;
   text-wrap: balance;
@@ -29,21 +33,27 @@
   content: "";
   position: absolute;
   top: 50%;
-  right: 24px;
-  width: 30px;
+  right: 23px;
+  width: 61px;
   aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle at 32% 21%, #ffab82, #ff7138 65%);
-  box-shadow: 0 3px 0 #181c3655;
-  transform: translateY(-50%);
+  border-radius: 10px;
+  background: #ffbc93 url('assets/privacy-banner-moframe.webp') center 44% / cover no-repeat;
+  box-shadow: 3px 4px 0 var(--orange-bright);
+  transform: translateY(-50%) rotate(6deg);
 }
 
 .analytics-banner p {
-  font-size: 15px;
-  line-height: 1.75;
+  font-size: 16px;
+  font-weight: 550;
+  line-height: 1.65;
   line-break: strict;
   word-break: auto-phrase;
   text-wrap: pretty;
+}
+
+.analytics-banner .analytics-note {
+  margin-top: 9px;
+  font-weight: 700;
 }
 
 .analytics-choices {
@@ -56,19 +66,19 @@
 .analytics-choices button {
   min-height: 48px;
   padding: 9px 12px;
-  border: 1px solid #c6b99f;
+  border: 1px solid #cb6541;
   border-radius: 15px;
-  background: linear-gradient(180deg, #fffdf8, #fff0d8);
-  color: var(--ink);
-  box-shadow: 0 3px 0 #d7c4a4;
-  font-size: 14px;
+  background: linear-gradient(180deg, #ffb38f, #ff824f);
+  color: #181c36;
+  box-shadow: 0 3px 0 #ad4b2e;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.45;
   text-wrap: balance;
 }
 
 .analytics-choices button:hover {
-  background: #ffe7bf;
+  background: #ffb38f;
 }
 
 .analytics-details {
@@ -103,11 +113,12 @@
 
   .analytics-banner h2 {
     margin: 0 -19px 14px;
-    padding: 15px 56px 15px 19px;
-    font-size: 20px;
+    min-height: 76px;
+    padding: 13px 79px 13px 19px;
+    font-size: 22px;
   }
 
-  .analytics-banner h2::after { right: 18px; width: 25px; }
+  .analytics-banner h2::after { right: 18px; width: 45px; }
 }
 
 @media(max-width:380px) {

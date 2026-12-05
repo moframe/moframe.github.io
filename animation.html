@@ -15,7 +15,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="design.css?v=14">
   <link rel="stylesheet" href="languages.css?v=1">
-  <link rel="stylesheet" href="analytics.css?v=3">
+  <link rel="stylesheet" href="analytics.css?v=4">
   <link rel="stylesheet" href="video-preview.css?v=2"><script src="video-preview.js?v=7" defer></script>
   
   
@@ -117,10 +117,14 @@
   </div>
 </dialog>
 <section class="analytics-banner" data-analytics-banner hidden aria-labelledby="analytics-title">
-  <h2 id="analytics-title" tabindex="-1">プライバシーを大切にしています</h2>
-  <p>moframeでは、サイトをより見やすく改善するためにGoogleアナリティクスを利用しています。許可いただいた場合のみCookieを使用し、ページの閲覧状況を統計として確認します。許可しなくても、すべてのページをご利用いただけます</p>
-  <div class="analytics-choices"><button type="button" data-analytics-reject>このまま利用する</button><button type="button" data-analytics-accept>アクセス解析を許可する</button></div>
-  <button class="analytics-details" type="button" data-analytics-privacy>詳しい内容と設定</button>
+  <h2 id="analytics-title" tabindex="-1">アクセス解析を許可しますか？</h2>
+  <p>サイト改善のため、許可した場合だけ閲覧状況を集計します。計測にはGoogle アナリティクスとCookieを使います。</p>
+  <p class="analytics-note">どちらを選んでも、全ページをご覧いただけます。</p>
+  <div class="analytics-choices">
+    <button type="button" data-analytics-reject>許可せずに続ける</button>
+    <button type="button" data-analytics-accept>許可する</button>
+  </div>
+  <button type="button" class="analytics-details" data-analytics-privacy>プライバシーの詳細</button>
 </section>
 
 </body>

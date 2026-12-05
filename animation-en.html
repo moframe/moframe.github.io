@@ -15,7 +15,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="design.css?v=14">
   <link rel="stylesheet" href="languages.css?v=1">
-  <link rel="stylesheet" href="analytics.css?v=3">
+  <link rel="stylesheet" href="analytics.css?v=4">
   <link rel="stylesheet" href="video-preview.css?v=2"><script src="video-preview.js?v=7" defer></script>
   
   
@@ -117,10 +117,14 @@
   </div>
 </dialog>
 <section class="analytics-banner" data-analytics-banner hidden aria-labelledby="analytics-title">
-  <h2 id="analytics-title" tabindex="-1">Your privacy matters to us</h2>
-  <p>moframe uses Google Analytics to make this site easier to use. We use cookies only with your permission and review page visits as statistics. You can use every page without allowing analytics.</p>
-  <div class="analytics-choices"><button type="button" data-analytics-reject>Continue without analytics</button><button type="button" data-analytics-accept>Allow analytics</button></div>
-  <button class="analytics-details" type="button" data-analytics-privacy>Details and settings</button>
+  <h2 id="analytics-title" tabindex="-1">Allow site analytics?</h2>
+  <p>If you allow analytics, Google Analytics uses cookies to measure site visits and help improve the site.</p>
+  <p class="analytics-note">You can browse every page either way.</p>
+  <div class="analytics-choices">
+    <button type="button" data-analytics-reject>Continue without analytics</button>
+    <button type="button" data-analytics-accept>Allow analytics</button>
+  </div>
+  <button type="button" class="analytics-details" data-analytics-privacy>Privacy details</button>
 </section>
 
 </body>
