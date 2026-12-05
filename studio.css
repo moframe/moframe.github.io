@@ -202,3 +202,9 @@ html[lang=ja] .studio-directory-secondary a{
 .studio-route-services:hover .studio-route-image,.studio-route-services:focus-visible .studio-route-image{transform:rotate(0) translateY(-15px)}
 @media(max-width:1320px){.studio-route-award .studio-route-image{width:175px;height:118px}.studio-route-services .studio-route-image{width:145px;height:160px}}
 @media(max-width:740px){.studio-route-services .studio-route-word{font-size:clamp(43px,11vw,76px)}.studio-route-award .studio-route-image{width:140px;height:96px;top:33%}.studio-route-services .studio-route-image{width:100px;height:125px;top:27%}}
+/* The supplied portrait edit fills the width without cropping the final logo. */
+@media(max-width:740px) and (orientation:portrait){
+  .studio-home .studio-reel{height:auto;min-height:0;aspect-ratio:9/16}
+  .studio-home .studio-reel .showreel{position:absolute;inset:0;height:100%}
+  .studio-home .studio-reel-screen video{object-fit:contain}
+}

@@ -8,10 +8,17 @@
   const remaining = document.querySelector('.showreel-duration');
   const english = document.documentElement.lang === 'en';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const portrait = matchMedia('(max-width: 740px) and (orientation: portrait)');
   const connection = navigator.connection;
   let attempted = false, revision = 0;
   video.muted = true;
   video.defaultMuted = true;
+  const sourceForViewport = () => portrait.matches && video.dataset.mobileSrc ? video.dataset.mobileSrc : video.dataset.src;
+  const syncPoster = () => {
+    const poster = portrait.matches ? video.dataset.mobilePoster : video.dataset.desktopPoster;
+    if (poster) video.poster = poster;
+  };
+  syncPoster();
   const syncRemaining = () => {
     if (!remaining || !Number.isFinite(video.duration)) return;
     const seconds = Math.max(0, Math.ceil(video.duration - video.currentTime));
@@ -30,7 +37,8 @@
   };
   const start = async () => {
     const request = ++revision;
-    if (!video.getAttribute('src')) video.src = video.dataset.src;
+    const source = sourceForViewport();
+    if (video.getAttribute('src') !== source) video.src = source;
     if (video.ended) video.currentTime = 0;
     try {
       await video.play();
@@ -40,6 +48,18 @@
     }
   };
   const pause = () => { revision++; video.pause(); };
+  portrait.addEventListener('change', () => {
+    const resume = !video.paused;
+    const loaded = video.hasAttribute('src');
+    pause();
+    syncPoster();
+    if (loaded) {
+      video.src = sourceForViewport();
+      video.load();
+      if (resume && !document.hidden) start();
+    }
+    sync();
+  });
   play.addEventListener('click', () => { attempted = true; if (video.paused) start(); else pause(); });
   sound.addEventListener('click', () => {
     attempted = true;
