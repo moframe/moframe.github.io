@@ -14,6 +14,22 @@
     menuButton.setAttribute('aria-expanded', 'false');
     menuButton.querySelector('span').textContent = '＋';
   };
+  const mobileMenuLayout = matchMedia('(max-width: 900px)');
+  const desktopMenuLinks = [...nav.querySelectorAll(':scope > a')];
+  const linksByPage = new Map(desktopMenuLinks.map(link => [link.getAttribute('href').replace(/(?:-en)?\.html$/, ''), link]));
+  const mobileMenuLinks = ['portfolio', 'client-work', 'award', 'services', 'about', 'contact']
+    .map(page => linksByPage.get(page)).filter(Boolean);
+  const workLabels = [...(linksByPage.get('portfolio')?.querySelectorAll('.studio-nav-label > span') ?? [])]
+    .map(label => ({label, text: label.textContent}));
+  const syncMenuLayout = () => {
+    nav.append(...(mobileMenuLayout.matches ? mobileMenuLinks : desktopMenuLinks));
+    workLabels.forEach(({label, text}) => {
+      label.textContent = mobileMenuLayout.matches ? (english ? 'Explore the films' : '作品を見る') : text;
+    });
+    if (!mobileMenuLayout.matches) closeMenu();
+  };
+  syncMenuLayout();
+  mobileMenuLayout.addEventListener('change', syncMenuLayout);
   menuButton.addEventListener('click', () => {
     const open = menuButton.getAttribute('aria-expanded') !== 'true';
     menuButton.setAttribute('aria-expanded', String(open));
