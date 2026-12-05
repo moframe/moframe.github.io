@@ -340,11 +340,35 @@ html[lang=en] body:not(.studio-home){--body-reading:Arial,Helvetica,sans-serif}
 .work-grid .work-card>p{color:inherit;margin-top:0;margin-bottom:15px}
 .work-grid .work-card .external-work{color:inherit}.work-grid .work-links .external-work{margin-inline:0}
 .page-client-work .project-overview-grid{grid-template-columns:minmax(0,980px)}
-.page-client-work .project-overview-card{grid-template-columns:145px minmax(0,1fr);background:#fff1d7;color:var(--ink);border:1px solid #ffffff70;border-radius:28px;padding:28px 32px;gap:32px;min-height:225px;box-shadow:0 5px 0 #202b3810,0 18px 30px #202b3820;transition:transform .25s,box-shadow .25s}
+.page-client-work .project-overview-card {
+  --project-text: #e1edf8;
+  --project-link: #b9e1ff;
+  grid-template-columns: 145px minmax(0, 1fr);
+  gap: 32px;
+  min-height: 225px;
+  padding: 28px 32px;
+  background: linear-gradient(120deg, #263959, #1b2540 80%);
+  color: #fff8ef;
+  border: 0;
+  border-radius: 28px;
+  box-shadow: 0 5px 0 #202b3810, 0 18px 30px #202b3820;
+  transition: transform .25s, box-shadow .25s;
+}
 .page-client-work .project-overview-image{width:130px;background:transparent;padding:0}
+.page-client-work .project-overview-card[href="#tubervision"] .project-overview-image{background:transparent}
 .page-client-work .project-overview-image img{border-radius:8px;box-shadow:0 12px 18px #202b3828}
 .page-client-work .project-overview-copy strong{font-size:32px}
-.page-client-work .project-overview-card:hover,.page-client-work .project-overview-card:focus-visible{background:#fff1d7;color:var(--ink);transform:translateY(-4px);box-shadow:0 5px 0 #202b3810,0 24px 35px #202b3829}
+.page-client-work .project-overview-card:is(:hover, :focus-visible) {
+  background: linear-gradient(120deg, #304669, #202d49 80%);
+  color: #fff8ef;
+  transform: translateY(-4px);
+  box-shadow: 0 5px 0 #202b3810, 0 24px 35px #202b3829;
+}
+.page-client-work .project-overview-card:focus-visible{outline-color:#1b2540}
+.project-overview-card .project-overview-description{color:var(--project-text)}
+.project-overview-card .project-overview-action,
+.project-overview-card .project-overview-copy .eyebrow{color:var(--project-link)}
+.project-overview-card .project-overview-action{border-bottom-color:currentColor}
 .page-award .page-heading,.page-portfolio .page-heading{border:1px solid #ffffff45;border-radius:32px;box-shadow:inset 0 1px 0 #ffffff40,0 6px 0 #181c3610,0 22px 36px #181c3626}
 .page-award .award-card{border:1px solid #ffffff30;border-radius:30px;box-shadow:0 6px 0 #181c3615,0 22px 36px #181c3626;overflow:hidden}
 .page-award .award-video .preview-frame{border-radius:21px;box-shadow:0 18px 30px #00000025}
@@ -451,11 +475,37 @@ html[lang=en] .page-content :is(p,h1,h2,h3,h4,dt,dd,li){word-break:normal;overfl
   html[lang=en] .contact-copy-panel h1{font-size:clamp(24px,6.2vw,28px)}
 }
 .page-contact.has-contact-art .contact-inner{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:760px;padding:42px 4%;gap:5%;border-radius:30px;overflow:hidden;background:#152434 url('assets/contact-neon-studio.webp') left center/cover no-repeat;box-shadow:0 18px 35px #202b3828}
-.page-contact.has-contact-art .contact-copy-panel{background:#f8f4ecf5;border-radius:24px;padding:38px;box-shadow:0 16px 35px #07121f35}
+.page-contact.has-contact-art .contact-copy-panel {
+  --contact-text: #e1edf8;
+  --contact-heading: #fff8ef;
+  --contact-highlight: #a6d9ff;
+  color: var(--contact-text);
+  background:
+    radial-gradient(ellipse at top right, #3f80af38, transparent 65%),
+    linear-gradient(150deg, #132841f7, #0b182bf5 78%);
+  border-radius: 24px;
+  padding: 38px;
+  box-shadow: 0 18px 38px #07121f60;
+}
+.page-contact.has-contact-art .contact-copy-panel > .eyebrow {
+  color: var(--contact-highlight);
+  text-wrap: balance;
+}
+.has-contact-art .contact-copy-panel h1,
+html[lang=en] .has-contact-art .contact-copy-panel h1,
+.has-contact-art .contact-copy-panel .estimate strong {
+  color: var(--contact-heading);
+}
+.has-contact-art .contact-copy-panel :is(.contact-description, .estimate, .contact-login-note) {
+  color: var(--contact-text);
+}
+.has-contact-art .contact-action .button:focus-visible {
+  outline-color: var(--contact-highlight);
+}
 @media(max-width:740px){
-  .page-contact.has-contact-art .contact-inner{display:flex;flex-direction:column;gap:0;min-height:0;padding:0;border-radius:24px;background:var(--paper)}
+  .page-contact.has-contact-art .contact-inner{display:flex;flex-direction:column;gap:0;min-height:0;padding:0;border-radius:24px;background:#132841}
   .page-contact.has-contact-art .contact-inner::before{content:"";display:block;width:100%;aspect-ratio:1828/860;background:url('assets/contact-neon-studio.webp') center/cover no-repeat;flex-shrink:0}
-  .page-contact.has-contact-art .contact-copy-panel{padding:28px 22px;background:var(--paper);border-radius:0;box-shadow:none}
+  .page-contact.has-contact-art .contact-copy-panel{padding:28px 22px;border-radius:0;box-shadow:none}
   .contact-copy-panel h1{font-size:clamp(21px,6.1vw,28px);line-height:1.55}
   html[lang=en] .contact-copy-panel h1{font-size:clamp(24px,6.2vw,28px);line-height:1.55}
 }
