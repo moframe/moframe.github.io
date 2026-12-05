@@ -209,3 +209,20 @@ html[lang=ja] .studio-directory-secondary a{
   .studio-home .studio-reel-screen video{object-fit:contain}
 }
 @media(max-width:740px){.studio-home .studio-project-image .studio-play{display:none}}
+/* Center the moving text and make the mobile consultation link a clear card. */
+.studio-motion{display:flex;align-items:center;padding:35px 0}
+.studio-home .studio-project-image .studio-play{display:none}
+.studio-contact a .studio-contact-kicker,.studio-contact a .studio-contact-action{display:none}
+@media(max-width:740px){
+  .studio-motion{padding:34px 0}
+  .studio-contact{padding-block:32px 40px}
+  .studio-contact p{margin-bottom:18px;line-height:1.8}
+  .studio-contact a{display:grid;justify-content:stretch;gap:20px;background:var(--ink);color:var(--paper);padding:26px 22px 28px;border:1px solid #ffffff24;border-radius:12px;box-shadow:0 8px 20px #181c3626;text-decoration:none;letter-spacing:.015em;transition:transform .18s}
+  .studio-contact a:hover{text-decoration:none}
+  .studio-contact a:active{transform:scale(.985)}
+  .studio-contact a:focus-visible{outline:3px solid var(--ink);outline-offset:5px}
+  .studio-contact a .studio-contact-kicker{display:block;font:400 clamp(36px,10vw,52px)/1.2 var(--display);letter-spacing:-.055em;color:var(--orange-bright)}
+  .studio-contact a .studio-contact-copy{font:700 clamp(22px,6.1vw,27px)/1.75 var(--reading);letter-spacing:.015em;color:inherit}
+  .studio-contact a .studio-contact-action{display:inline-flex;align-items:center;justify-content:center;justify-self:start;min-height:46px;padding:11px 18px;border:1px solid #fff;border-radius:6px;background:var(--paper);color:var(--ink);font:700 14px/1.6 var(--reading);letter-spacing:.02em}
+}
+@media(prefers-reduced-motion:reduce){.studio-contact a{transition:none}.studio-contact a:active{transform:none}}
