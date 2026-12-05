@@ -401,6 +401,17 @@ html[lang=ja] .studio-directory-secondary a{
 @media (max-width: 740px) {
   .preview-ready::after { display: none; }
 
+  .studio-home .studio-project-image:not(.is-portrait) .hover-preview {
+    inset: -1px;
+    width: calc(100% + 2px);
+    height: calc(100% + 2px);
+    object-fit: cover;
+    background: transparent;
+  }
+  .studio-home .studio-project-image:not(.is-portrait).preview-playing > img {
+    opacity: 0;
+  }
+
   .site-header { --mobile-menu-offset: 72px; }
   .site-header > .language-switch {
     font-size: clamp(14px, 3.8vw, 16px);
