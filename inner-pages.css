@@ -541,7 +541,27 @@ html[lang=en] body:not(.studio-home){--body-reading:Arial,Helvetica,sans-serif}
 .work-grid .work-meta>span:first-child{color:var(--ink)}
 .work-grid .work-card h3{font-size:25px;line-height:1.65;margin-bottom:12px}
 .work-grid .work-card>p{color:inherit;margin-top:0;margin-bottom:15px}
-.work-grid .work-card .external-work{color:inherit}.work-grid .work-links .external-work{margin-inline:0}
+.work-grid .work-card .external-work{color:inherit}
+.work-grid .work-links {
+  flex-wrap: nowrap;
+  align-items: stretch;
+}
+.work-grid .work-links .external-work {
+  margin-inline: 0;
+  min-inline-size: 0;
+  white-space: normal;
+}
+@media (max-width: 560px) {
+  .work-grid .work-card > .work-links { column-gap: 10px; }
+  .work-grid .work-links .external-work { gap: 6px; }
+}
+@media (max-width: 380px) {
+  .work-grid .work-card > .work-links:has(> .external-work + .external-work) {
+    margin-inline: 12px;
+    column-gap: 8px;
+  }
+  .work-grid .work-links .external-work { gap: 4px; }
+}
 .page-client-work .project-overview-grid{grid-template-columns:minmax(0,980px)}
 .page-client-work .project-overview-card {
   --project-text: #e1edf8;
