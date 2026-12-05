@@ -32,9 +32,13 @@
     syncRemaining();
     play.textContent = video.paused ? (english ? 'Play' : '再生する') : (english ? 'Pause' : '一時停止');
     sound.textContent = video.muted ? (english ? 'Sound on' : '音声オン') : (english ? 'Sound off' : '音声オフ');
+    play.toggleAttribute('data-playing', !video.paused);
+    play.setAttribute('aria-label', play.textContent);
+    sound.setAttribute('aria-label', sound.textContent);
     sound.setAttribute('aria-pressed', String(!video.muted));
     status.textContent = video.muted ? (english ? 'Sound off' : '音声オフ') : (english ? 'Sound on' : '音声オン');
   };
+  sync();
   const start = async () => {
     const request = ++revision;
     const source = sourceForViewport();
