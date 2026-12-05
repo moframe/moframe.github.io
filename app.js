@@ -21,6 +21,9 @@
     menuButton.querySelector('span').textContent = open ? '−' : '＋';
   });
   nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+  document.addEventListener('click', event => {
+    if (nav.classList.contains('is-open') && !nav.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
+  });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
       closeMenu(); menuButton.focus();

@@ -326,3 +326,130 @@ html[lang=ja] .studio-directory-secondary a{
 .site-footer .social-links a:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
 .studio-directory .studio-route .studio-route-image{border:0;background:transparent;box-shadow:0 12px 24px #181c3629}
 @media(prefers-reduced-motion:reduce){.site-footer .social-links a{transition:none}.site-footer .social-links a:hover{transform:none}}
+
+.studio-about-display, .studio-card-arrow { display: none; }
+
+@media (max-width: 740px) {
+  .site-header > .language-switch {
+    font-size: clamp(14px, 3.8vw, 16px);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .site-header > .language-switch a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    padding-inline: 4px;
+  }
+
+  .studio-home { --studio-band-size: clamp(94px, 28vw, 136px); }
+
+  .studio-home .site-header:has(> .main-nav.is-open)::after {
+    content: "";
+    position: fixed;
+    inset: 72px 0 0;
+    z-index: 0;
+    background: #181c3638;
+  }
+  .studio-home .site-header .main-nav.is-open {
+    display: grid;
+    z-index: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 14px 5% 18px;
+    background: var(--ink);
+    max-height: calc(100dvh - 72px);
+    overflow-y: auto;
+    border: 0;
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 14px 26px #0005;
+  }
+  .studio-home .site-header .main-nav.is-open > a {
+    --menu-tile: var(--paper);
+    --menu-ink: var(--ink);
+    justify-content: space-between;
+    gap: 7px;
+    padding: 11px 12px;
+    min-width: 0;
+    min-height: 62px;
+    margin: 0;
+    border: 0;
+    border-radius: 13px;
+    background: var(--menu-tile);
+    color: var(--menu-ink);
+    box-shadow: inset 0 1px 0 #ffffff40, 0 2px 0 #0004;
+    font-size: clamp(14px, 4vw, 18px);
+    line-height: 1.4;
+    letter-spacing: 0;
+    white-space: normal;
+    text-wrap: balance;
+  }
+  .studio-home .site-header .main-nav.is-open > a[href^="client-work"] {
+    --menu-tile: var(--blue);
+    --menu-ink: var(--paper);
+  }
+  .studio-home .site-header .main-nav.is-open > a[href^="award"] {
+    --menu-tile: #343d66;
+    --menu-ink: var(--paper);
+  }
+  .studio-home .site-header .main-nav.is-open > a[href^="portfolio"] { --menu-tile: var(--orange-bright); }
+  .studio-home .site-header .main-nav.is-open > .nav-contact { --menu-tile: #ffbd96; }
+  .studio-home .site-header .main-nav.is-open > a::after {
+    content: "";
+    flex: 0 0 7px;
+    height: 7px;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: rotate(45deg);
+  }
+  .studio-home .site-header .main-nav.is-open > a:hover { color: var(--menu-ink); }
+  .studio-home .site-header .main-nav.is-open > a:focus-visible {
+    outline: 2px solid var(--paper);
+    outline-offset: 2px;
+  }
+  .studio-home .main-nav.is-open .studio-nav-label > span:first-child { transform: none; }
+  .studio-home .main-nav.is-open .studio-nav-label > span + span { display: none; }
+
+  .studio-home .studio-about {
+    position: relative;
+    gap: 18px;
+    padding-block: 32px 36px;
+  }
+  .studio-home .studio-about .studio-label { padding-top: 0; }
+  .studio-about-brand { display: none; }
+  .studio-about-display { display: block; }
+  .studio-home .studio-about h2 {
+    margin-bottom: 18px;
+    font-size: clamp(18px, 5vw, 25px);
+    line-height: 1.65;
+  }
+  .studio-home .studio-about .studio-text-link {
+    padding: 0 0 5px;
+  }
+  .studio-home .studio-about .studio-text-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .studio-home .studio-about .studio-text-link,
+  .studio-home .studio-directory .studio-route-title {
+    font-size: clamp(20px, 6.4vw, 25px);
+    border-bottom: 1px solid currentColor;
+  }
+  .studio-home .studio-directory .studio-route-title {
+    align-self: flex-start;
+    padding-bottom: 5px;
+  }
+  .studio-home .studio-card-arrow {
+    display: inline-block;
+    margin-inline-start: .42em;
+    font-size: .82em;
+    font-weight: 400;
+  }
+  .studio-home .studio-contact-action { text-decoration: underline; text-underline-offset: .28em; }
+}
+
+@media (max-width: 370px) {
+  .site-header { gap: 8px; }
+}
