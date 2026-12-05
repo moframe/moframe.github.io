@@ -761,3 +761,100 @@ html[lang=en] .has-contact-art .contact-copy-panel h1 {
   .contact-copy-panel h1{font-size:clamp(21px,6.1vw,28px);line-height:1.55}
   html[lang=en] .contact-copy-panel h1{font-size:clamp(24px,6.2vw,28px);line-height:1.55}
 }
+
+.mobile-summary-open,
+.mobile-summary-close { display: none; }
+
+@media (max-width: 740px) {
+  .page-portfolio .collection-copy { padding-inline: clamp(16px, 5vw, 22px); }
+  .page-portfolio .collection-copy nav { gap: 8px; }
+  .page-portfolio .collection-copy nav a {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr) 16px;
+    align-items: center;
+    gap: 8px;
+    min-height: 66px;
+    padding: 9px;
+    border: 0;
+    border-radius: 13px;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .page-portfolio .collection-link-thumb {
+    width: 100%;
+    height: 44px;
+    border-radius: 5px;
+  }
+  .page-portfolio .collection-link-phrase,
+  .page-portfolio .collection-link-note {
+    display: inline-block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .page-portfolio .collection-link-note { font-size: 12px; }
+  .page-portfolio .collection-link-arrow,
+  .page-services .offer-work-link b {
+    display: inline;
+    color: inherit;
+    text-align: center;
+  }
+
+  .page-content :is(.offer-details > summary, .case-details > summary, .about-details > summary, .creator-history-toggle) {
+    min-height: 58px;
+    padding: 11px 15px;
+    gap: 12px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    box-shadow: 0 2px 0 #202b3826;
+  }
+  .page-content :is(.case-details, .about-details) > summary { background: #eee6d8; }
+  .page-content .offer-summary-open,
+  .page-content .desktop-summary-label { display: none; }
+  .page-content details:not([open]) > summary .mobile-summary-open,
+  .page-content details[open] > summary .mobile-summary-close { display: inline; }
+  .page-content :is(.offer-details[open] > summary, .case-details[open] > summary, .about-details[open] > summary, .creator-history-toggle[aria-expanded="true"]) .disclosure-mark {
+    position: relative;
+    transform: none;
+    font-size: 0;
+  }
+  .page-content :is(.offer-details[open] > summary, .case-details[open] > summary, .about-details[open] > summary, .creator-history-toggle[aria-expanded="true"]) .disclosure-mark::before {
+    content: "−";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+  }
+  .page-portfolio .collection-copy nav a:focus-visible,
+  .page-content :is(.offer-details > summary, .case-details > summary, .about-details > summary, .creator-history-toggle):focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: -4px;
+  }
+  .page-portfolio .collection-copy nav a:active,
+  .page-content :is(.offer-details > summary, .case-details > summary, .about-details > summary, .creator-history-toggle):active { background: #f7e2bd; }
+
+  .page-services .offer-work-link > span {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    min-height: 50px;
+  }
+  .page-services .offer-work-link small { display: none; }
+  .page-portfolio .collection-link-label,
+  .page-services .offer-work-label {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  .page-services .commission-contact-action .button {
+    --creative-face: var(--orange-bright);
+    --creative-edge: #c96f45;
+  }
+}
+
+@media (max-width: 360px) {
+  .page-portfolio .collection-copy nav a { grid-template-columns: 42px minmax(0, 1fr) 16px; padding-inline: 8px; }
+}
