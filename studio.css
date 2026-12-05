@@ -442,14 +442,6 @@ html[lang=ja] .studio-directory-secondary a{
     pointer-events: none;
   }
   .mobile-youtube-mark { display: inline; margin-inline-start: .35em; }
-  .site-footer .social-links a:has(> .mobile-youtube-mark) { position: relative; }
-  .site-footer .social-links .mobile-youtube-mark {
-    position: absolute;
-    inset: 3px 3px auto auto;
-    margin: 0;
-    font-size: 11px;
-    line-height: 1;
-  }
   .breadcrumb > a:has(> .mobile-link-mark) {
     display: inline-flex;
     align-items: center;
