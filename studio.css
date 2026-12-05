@@ -398,8 +398,17 @@ html[lang=ja] .studio-directory-secondary a{
   .site-header .main-nav.is-open .studio-nav-label > span + span { display: none; }
 }
 
+.mobile-link-mark { display: none; }
+
 @media (max-width: 740px) {
   .preview-ready::after { display: none; }
+  .desktop-link-mark { display: none; }
+  .mobile-link-mark {
+    display: inline;
+    font-size: 1.24em;
+    line-height: .85;
+    font-weight: 700;
+  }
 
   .studio-home .studio-project-image:not(.is-portrait) .hover-preview {
     inset: -1px;
@@ -411,6 +420,24 @@ html[lang=ja] .studio-directory-secondary a{
   .studio-home .studio-project-image:not(.is-portrait).preview-playing > img {
     opacity: 0;
   }
+  .studio-home .studio-project-image > .studio-play {
+    display: grid;
+    place-items: center;
+    inset: auto 8px 8px auto;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgb(24 28 54 / .76);
+    color: var(--paper);
+    pointer-events: none;
+  }
+  .studio-home .studio-play::before {
+    content: "";
+    border-block: 5px solid transparent;
+    border-inline-start: 8px solid currentColor;
+    transform: translateX(1px);
+  }
+  .studio-home .studio-project-image.preview-playing > .studio-play { opacity: 0; }
 
   .site-header { --mobile-menu-offset: 72px; }
   .site-header > .language-switch {
@@ -426,7 +453,17 @@ html[lang=ja] .studio-directory-secondary a{
     padding-inline: 4px;
   }
 
-  .studio-home { --studio-band-size: clamp(94px, 28vw, 136px); }
+  .studio-home .studio-intro {
+    height: auto;
+    min-height: clamp(76px, 22vw, 104px);
+    padding-block: 8px;
+  }
+  .studio-home .studio-motion {
+    height: clamp(81px, 24vw, 112px);
+    background: var(--orange-bright);
+    color: #2032bd;
+  }
+  .studio-home .studio-motion-outline { -webkit-text-stroke-color: var(--ink); }
 
   .studio-home .studio-about {
     position: relative;
