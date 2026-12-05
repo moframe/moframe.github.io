@@ -4,23 +4,23 @@
   const english = document.documentElement.lang === 'en';
   // Category artwork rotates; individual project thumbnails stay fixed.
   const pool = [
-    ['assets/short-godzilla-play.png', '怪獣の着ぐるみを着て、瓦礫の街に立つミケちゃん', 'Mike in a monster costume, standing in a ruined city'],
-    ['assets/mike-autumn-archer.png', '紅葉の中で弓を構えるミケちゃん', 'Mike drawing a bow among autumn leaves'],
-    ['assets/water-fight.png', '水鉄砲を持つミケちゃんとボーダー君', 'Mike and Border with a water blaster'],
-    ['assets/digidigi-dance.png', 'スーツ姿で踊るミケちゃんとボーダー君', 'Mike and Border dancing in suits'],
-    ['assets/wingsuit-cabin.png', '赤い照明の機内で、飛び立つ準備をするミケちゃん、ボーダー君、タイハク', 'Mike, Border and Taihaku getting ready to jump in a red-lit aircraft cabin'],
-    ['assets/wingsuit-autumn.png', 'ウイングスーツで奥日光の紅葉を楽しむミケちゃん、ボーダー君、タイハク', 'Mike, Border and Taihaku enjoying the autumn colors of Oku-Nikko on a wingsuit flight'],
-    ['assets/roadrunner.png', 'ロードランナーを追うミケちゃん、ボーダー君、タイハク', 'Mike, Border and Taihaku chasing a roadrunner'],
-    ['assets/hootie-frutti.png', '夕焼けの街で華やかな衣装を着たミケちゃんとボーダー君', 'Mike and Border in colorful outfits at sunset'],
-    ['assets/cream-puff-moment.png', '冷蔵庫のシュークリームを見つめるミケちゃんとボーダー君', 'Mike and Border looking at cream puffs in the fridge'],
-    ['assets/western-high-five.png', '西部劇の街でハイタッチするミケちゃんとボーダー君', 'Mike and Border sharing a high five in a Western town'],
-    ['assets/pulp-dance.png', '夜のレストランで踊るミケちゃんとボーダー君', 'Mike and Border dancing in a restaurant at night'],
+    ['assets/short-godzilla-play.png', '怪獣の着ぐるみを着て、瓦礫の街に立つミケちゃん', 'Mikke in a monster costume, standing in a ruined city'],
+    ['assets/mike-autumn-archer.png', '紅葉の中で弓を構えるミケちゃん', 'Mikke drawing a bow among autumn leaves'],
+    ['assets/water-fight.png', '水鉄砲を持つミケちゃんとボーダー君', 'Mikke and Border with a water blaster'],
+    ['assets/digidigi-dance.png', 'スーツ姿で踊るミケちゃんとボーダー君', 'Mikke and Border dancing in suits'],
+    ['assets/wingsuit-cabin.png', '赤い照明の機内で、飛び立つ準備をするミケちゃん、ボーダー君、タイハク', 'Mikke, Border and Taihaku getting ready to jump in a red-lit aircraft cabin'],
+    ['assets/wingsuit-autumn.png', 'ウイングスーツで奥日光の紅葉を楽しむミケちゃん、ボーダー君、タイハク', 'Mikke, Border and Taihaku enjoying the autumn colors of Oku-Nikko on a wingsuit flight'],
+    ['assets/roadrunner.png', 'ロードランナーを追うミケちゃん、ボーダー君、タイハク', 'Mikke, Border and Taihaku chasing a roadrunner'],
+    ['assets/hootie-frutti.png', '夕焼けの街で華やかな衣装を着たミケちゃんとボーダー君', 'Mikke and Border in colorful outfits at sunset'],
+    ['assets/cream-puff-moment.png', '冷蔵庫のシュークリームを見つめるミケちゃんとボーダー君', 'Mikke and Border looking at cream puffs in the fridge'],
+    ['assets/western-high-five.png', '西部劇の街でハイタッチするミケちゃんとボーダー君', 'Mikke and Border sharing a high five in a Western town'],
+    ['assets/pulp-dance.png', '夜のレストランで踊るミケちゃんとボーダー君', 'Mikke and Border dancing in a restaurant at night'],
     ['assets/pickup-break.png', '軽トラの荷台で飲み物を楽しむ3人', 'The three friends enjoying drinks on a pickup truck'],
     ['assets/pickup-drive.png', '夕焼けの道を軽トラで走る3人', 'The three friends driving a pickup truck at sunset'],
     ['assets/autumn-toast.png', '紅葉の湖畔で乾杯するミケちゃんたち', 'The friends sharing a toast beside an autumn lake'],
     ['assets/flight-home.png', '飛行機の座席で過ごすミケちゃんたち', 'The friends sharing a moment on a flight'],
     ['assets/moon-viewing.png', '浴衣姿で月見団子を食べる3人', 'The three friends enjoying moon-viewing dumplings in yukata'],
-    ['assets/cream-puff-baking.png', '焼き上がるシュークリームを楽しみに待つミケちゃん', 'Mike eagerly watching cream puffs bake']
+    ['assets/cream-puff-baking.png', '焼き上がるシュークリームを楽しみに待つミケちゃん', 'Mikke eagerly watching cream puffs bake']
   ];
   const cards = ['about', 'services', 'contact']
     .map(name => document.querySelector(`.picture-${name}`));
