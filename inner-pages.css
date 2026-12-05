@@ -649,7 +649,6 @@ html[lang=en] body:not(.studio-home){--body-reading:Arial,Helvetica,sans-serif}
   isolation: isolate;
 }
 .page-portfolio .collection-preview > .preview-frame > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.collection-preview-caption { display: none; }
 .page-content .hover-preview{inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);object-fit:cover;object-position:50% 35%;background:transparent;border:0;outline:0}
 .page-content .preview-playing>img:not(.preview-backdrop),.page-content .preview-playing .preview-frame>img:not(.preview-backdrop){opacity:0}
 :is(.page-content>.page-heading:not(.services-heading),.page-content .offer-card,.page-content .collection-card,.page-content .award-card,.page-content .client-card,.page-content .project-overview-card,.page-content .production-scope,.page-content .commission-flow>header,.page-content .commission-steps>li,.page-content .commission-contact,.creator-intro,.creator-milestone,.creator-history-toggle,.services-intro-card){border:0;box-shadow:0 5px 0 #202b380c,0 18px 30px #202b3820}
@@ -772,19 +771,6 @@ html[lang=en] .has-contact-art .contact-copy-panel h1 {
 .mobile-summary-close { display: none; }
 
 @media (max-width: 740px) {
-  .page-portfolio .collection-preview-caption {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 52px;
-    gap: 12px;
-    padding: 11px clamp(16px, 5vw, 22px);
-    background: var(--paper);
-    color: var(--ink);
-    font: 700 15px/1.55 var(--reading);
-  }
-  .page-portfolio .collection-preview-caption > span { flex-shrink: 0; font-size: 20px; }
-  .page-portfolio .collection-preview:active .collection-preview-caption { background: #f7e2bd; }
   .page-portfolio .collection-copy { padding-inline: clamp(16px, 5vw, 22px); }
   .page-portfolio .collection-copy nav { gap: 8px; }
   .page-portfolio .collection-copy nav a {
