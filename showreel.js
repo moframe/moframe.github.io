@@ -10,6 +10,9 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const portrait = matchMedia('(max-width: 740px) and (orientation: portrait)');
   const connection = navigator.connection;
+  const notice = document.querySelector('[data-analytics-banner]');
+  let waitingForNotice = Boolean(notice && !notice.hidden);
+  let visible = false;
   let attempted = false, revision = 0;
   video.muted = true;
   video.defaultMuted = true;
@@ -74,15 +77,39 @@
   ['play','pause','ended','volumechange'].forEach(event => video.addEventListener(event, sync));
   video.addEventListener('ended', () => { video.currentTime = 0; video.muted = true; sync(); });
   video.addEventListener('error', () => { status.textContent = english ? 'Video unavailable. Please try again.' : '動画を読み込めませんでした。再度お試しください。'; });
+  const tryAutoplay = () => {
+    if (attempted || waitingForNotice || !visible || document.hidden || reduced.matches || connection?.saveData) return;
+    attempted = true;
+    start();
+  };
+
+  if (waitingForNotice) {
+    play.disabled = true;
+    sound.disabled = true;
+    const noticeObserver = new MutationObserver(() => {
+      if (!notice.hidden) return;
+      noticeObserver.disconnect();
+      waitingForNotice = false;
+      play.disabled = false;
+      sound.disabled = false;
+      tryAutoplay();
+    });
+    noticeObserver.observe(notice, {attributeFilter: ['hidden']});
+  }
+
   new IntersectionObserver(entries => {
-    const visible = entries[0].isIntersecting && entries[0].intersectionRatio >= .35;
+    visible = entries[0].isIntersecting && entries[0].intersectionRatio >= .35;
     if (!visible) { pause(); return; }
-    if (!attempted && !document.hidden && !reduced.matches && !connection?.saveData) {
-      attempted = true;
-      start();
-    }
+    tryAutoplay();
   }, {threshold:[0,.35]}).observe(video);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(); video.muted = true; } });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      pause();
+      video.muted = true;
+    } else {
+      tryAutoplay();
+    }
+  });
   window.addEventListener('pagehide', () => { pause(); video.muted = true; });
   reduced.addEventListener('change', () => { if (reduced.matches) pause(); });
   connection?.addEventListener('change', () => { if (connection.saveData) pause(); });
