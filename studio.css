@@ -419,10 +419,10 @@ html[lang=ja] .studio-directory-secondary a{
   .studio-explore-copy-desktop { display: none; }
   .studio-explore-copy-mobile { display: inline; }
   .studio-home .studio-reel-caption .studio-explore {
-    --button-top: #202946d9;
-    --button-face: #131a35e0;
-    --button-base: #090d2473;
-    --button-border: #ffffff75;
+    --button-top: #4455e8f2;
+    --button-face: #3548e8f5;
+    --button-base: #202a97b3;
+    --button-border: #ffffffa6;
     --button-label: #fff;
     gap: 6px;
     min-height: 44px;
