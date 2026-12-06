@@ -692,6 +692,33 @@ html[lang=en] body:not(.studio-home){--body-reading:Arial,Helvetica,sans-serif}
 @media(max-width:740px){.page-about .about-inner{border-radius:24px}}
 .page-client-work .page-content>.page-heading{background:#f8f4ec;color:#202b38}
 .page-client-work .page-content>.page-heading .eyebrow{color:#bc4016}
+.page-client-work .client-work-inquiry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  border-radius: 26px;
+}
+.page-client-work .client-work-inquiry h2 {
+  margin: 0 0 10px;
+  font: 700 clamp(27px, 3vw, 46px)/1.35 var(--reading);
+}
+.page-client-work .client-work-inquiry p { margin: 0; }
+.page-client-work .client-work-inquiry .client-work-inquiry-note {
+  margin-block-start: 14px;
+  font-size: 14px;
+}
+.page-client-work .client-work-inquiry .button {
+  --creative-face: var(--orange-bright);
+  --creative-edge: #c96f45;
+}
+@media (max-width: 740px) {
+  .page-client-work .client-work-inquiry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    margin-block-start: 26px;
+  }
+}
 /* Real medium weights keep Japanese copy from receding behind display type. */
 @font-face{font-family:"Moframe Noto Sans JP";src:url("assets/fonts/Moframe-NotoSansJP-Services.woff2") format("woff2");font-style:normal;font-weight:400 800;font-display:swap}
 html[lang=ja] .page-services{--body-reading:"Moframe Noto Sans JP","Noto Sans JP",Meiryo,sans-serif;--reading:var(--body-reading)}
