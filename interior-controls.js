@@ -12,3 +12,27 @@ document.querySelectorAll('[data-career-toggle]').forEach(button=>{
     label.textContent=expanded?label.dataset.closeLabel:label.dataset.openLabel;
   });
 });
+
+const mobileServiceLayout = window.matchMedia('(max-width: 740px)');
+const reduceServiceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+document.querySelectorAll('.page-services .offer-details > summary').forEach(summary => {
+  const details = summary.parentElement;
+  const firstPanel = details.querySelector('.offer-story-panel');
+  summary.addEventListener('click', event => {
+    if (details.open) return;
+
+    requestAnimationFrame(() => {
+      if (event.defaultPrevented || !details.open) return;
+      if (!mobileServiceLayout.matches && firstPanel) {
+        const panel = firstPanel.getBoundingClientRect();
+        if (panel.top >= 0 && panel.bottom <= window.innerHeight) return;
+      }
+      summary.scrollIntoView({
+        block: 'start',
+        inline: 'nearest',
+        behavior: reduceServiceMotion.matches ? 'instant' : 'smooth',
+      });
+    });
+  });
+});
