@@ -1004,63 +1004,84 @@ html[lang=en] .has-contact-art .contact-copy-panel h1 {
   .page-portfolio .collection-copy nav a:hover .collection-link-arrow { transform: translateX(2px); }
 }
 
-.work-social-link > svg,
-.work-social-name { display: none; }
+.work-grid .work-card > .work-links:has(.work-social-link) {
+  column-gap: 12px;
+  flex-wrap: wrap;
+}
+.work-grid .work-card .work-social-link {
+  position: relative;
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-block-size: 44px;
+  padding: 7px 10px;
+  border: 1px solid #d6c7ae;
+  border-radius: 11px;
+  background: linear-gradient(#fffdf7, #f8ecd7);
+  box-shadow: 0 2px 0 #dbc8a9;
+  color: var(--ink);
+  text-decoration: none;
+}
+.work-grid .work-card .work-social-link:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+.work-social-label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.work-social-link > svg {
+  display: block;
+  flex: 0 0 18px;
+  inline-size: 18px;
+  block-size: 18px;
+  fill: currentColor;
+}
+.work-social-link > span[aria-hidden="true"]:not(.work-social-name) { display: none; }
+.work-social-link > .work-social-name {
+  display: inline;
+  font-size: 13px;
+  line-height: 1.3;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .work-grid .work-card .work-social-link:hover {
+    background: #fffdf7;
+    border-color: #b9a585;
+  }
+}
+
+.work-grid .work-card .work-social-link:active {
+  background: #f3e3c8;
+  box-shadow: 0 1px 0 #dbc8a9;
+}
 
 @media (max-width: 740px) {
   .work-grid .work-card > .work-links:has(.work-social-link) {
     margin-inline: 22px;
     column-gap: 8px;
-    flex-wrap: wrap;
-  }
-  .work-grid .work-card .work-social-link {
-    position: relative;
-    display: inline-flex;
-    align-self: flex-start;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    min-block-size: 44px;
-    padding: 7px 10px;
-    border: 1px solid #d6c7ae;
-    border-radius: 11px;
-    background: linear-gradient(#fffdf7, #f8ecd7);
-    box-shadow: 0 2px 0 #dbc8a9;
-    text-decoration: none;
   }
   .work-grid .work-card > .work-social-link { margin-top: 12px; }
-  .work-grid .work-card .work-social-link:active {
-    background: #f3e3c8;
-    box-shadow: 0 1px 0 #dbc8a9;
-  }
-  .work-social-label {
-    position: absolute;
-    inline-size: 1px;
-    block-size: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-  .work-social-link > svg {
-    display: block;
-    flex: 0 0 18px;
-    inline-size: 18px;
-    block-size: 18px;
-    fill: currentColor;
-  }
-  .work-social-link > span[aria-hidden="true"]:not(.work-social-name) { display: none; }
-  .work-social-link > .work-social-name {
-    display: inline;
-    font-size: 13px;
-    line-height: 1.3;
-    font-weight: 700;
-    white-space: nowrap;
-  }
 }
 
 .page-sitemap .sitemap-proof-mobile,
 .detail-mobile-copy {
   display: none;
+}
+
+@media (min-width: 741px) {
+  /* Interior headers scroll with the page, so these deep links need only a small inset. */
+  html:has(:is(#about-summary, #contact-details, #project-overview, #bianca, #portfolio-collections, #service-choices):target) {
+    scroll-padding-block-start: 20px;
+  }
 }
 
 @media (max-width: 740px) {

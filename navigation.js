@@ -17,19 +17,26 @@
   // The new homepage header scrolls away; native anchors need no spacer.
   if (document.body.classList.contains('studio-home')) return;
   const id = location.hash.slice(1);
-  if (!mobile.matches || !targets.has(id)) return;
+  const mobileMapReturn = mobile.matches && targets.has(id);
+  const desktopShortPage = !mobile.matches && (id === 'contact-details' || id === 'bianca');
+  if (!mobileMapReturn && !desktopShortPage) return;
   const target = document.getElementById(id);
   const header = document.querySelector('.site-header');
   if (!target || !header) return;
   const spacer = document.createElement('div');
   spacer.setAttribute('aria-hidden', 'true');
   spacer.dataset.mapReturnSpace = '';
-  document.body.append(spacer);
+  const spacerHost = (desktopShortPage && document.querySelector('.site-footer')) || document.body;
+  spacerHost.append(spacer);
   const layout = () => {
-    const offset = header.getBoundingClientRect().height + 12;
+    const offset = mobileMapReturn ? header.getBoundingClientRect().height + 12 :
+      (parseFloat(getComputedStyle(document.documentElement).scrollPaddingBlockStart) || 0) +
+      (parseFloat(getComputedStyle(target).scrollMarginBlockStart) || 0);
     const desired = Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset);
-    const baseHeight = document.documentElement.scrollHeight - spacer.getBoundingClientRect().height;
-    // Even the last card can align below the header without being clamped at the footer.
+    const pageHeight = desktopShortPage ? document.body.getBoundingClientRect().bottom + window.scrollY :
+      document.documentElement.scrollHeight;
+    const baseHeight = pageHeight - spacer.getBoundingClientRect().height;
+    // Short pages need enough room after the target for the browser to align it.
     spacer.style.height = `${Math.max(0, Math.ceil(desired + window.innerHeight - baseHeight))}px`;
     return desired;
   };
@@ -40,8 +47,11 @@
   const cancel = () => { cancelled = true; };
   ['touchstart', 'wheel', 'pointerdown', 'keydown'].forEach(type => window.addEventListener(type, cancel, {passive: true, once: true}));
   const align = () => {
-    if (!cancelled && mobile.matches) window.scrollTo({top: layout(), behavior: 'instant'});
+    if (!cancelled && mobile.matches === mobileMapReturn && location.hash.slice(1) === id) {
+      window.scrollTo({top: layout(), behavior: 'instant'});
+    }
   };
+  if (desktopShortPage) align();
   requestAnimationFrame(align);
   window.addEventListener('pageshow', event => { if (!event.persisted) align(); });
   document.fonts?.ready.then(align);
