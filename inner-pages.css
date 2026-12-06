@@ -163,18 +163,6 @@ body.page-motion .category-nav a:focus-visible{outline-color:var(--paper)}
 @media(min-width:1100px){
   .page-sitemap .picture-link{gap:20px}
   .page-sitemap .picture-thumb{width:32%}
-  .page-sitemap .picture-arrow{
-    display:grid;
-    place-items:center;
-    flex:0 0 42px;
-    aspect-ratio:1;
-    margin-inline-start:auto;
-    border-radius:50%;
-    background:var(--ink);
-    color:var(--paper);
-    font:700 22px/1 var(--reading);
-  }
-  .page-sitemap .picture-link:nth-child(3n) .picture-arrow{background:var(--paper);color:var(--ink)}
 }
 .page-sitemap .welcome-proof{display:flex;flex-wrap:wrap;gap:20px;background:var(--ink);color:var(--paper);padding:25px;font-size:15px;margin-top:30px}
 body:not(.studio-home) .map-return{display:flex;align-items:center;justify-content:center;width:fit-content;max-width:90%;min-height:58px;background:linear-gradient(180deg,#343c65 0%,#181c36 100%);color:var(--paper);border:1px solid #ffffff26;border-radius:999px;box-shadow:inset 0 1px 0 #ffffff38,0 3px 0 #090d24,0 9px 20px #15193030;margin:0 auto 42px;padding:15px 30px;font:700 17px/1.7 var(--reading);letter-spacing:.025em;text-align:center;text-decoration:none;transition:transform .18s,box-shadow .18s,filter .18s}
@@ -929,8 +917,58 @@ html[lang=en] .has-contact-art .contact-copy-panel h1 {
   .page-portfolio .collection-copy nav a { grid-template-columns: 42px minmax(0, max-content) 16px; padding-inline: 8px; }
 }
 
+@media (min-width: 741px) {
+  .page-portfolio .collection-copy nav {
+    --portfolio-row-height: 72px;
+    --portfolio-row-gap: 10px;
+    gap: var(--portfolio-row-gap);
+    min-height: calc(3 * var(--portfolio-row-height) + 2 * var(--portfolio-row-gap));
+  }
+  .page-portfolio .collection-copy nav a {
+    display: grid;
+    grid-template-columns: clamp(52px, 5vw, 72px) minmax(0, max-content) 14px;
+    align-items: center;
+    justify-content: start;
+    gap: 12px;
+    min-height: var(--portfolio-row-height);
+    padding: 9px 12px;
+    border: 1px solid #202b3821;
+    border-radius: 12px;
+    background: #fff8ed;
+    color: #202b38;
+    box-shadow: 0 2px 0 #202b3824;
+    text-decoration: none;
+    transition: background-color .15s, box-shadow .15s;
+  }
+  .page-portfolio .collection-link-thumb {
+    width: 100%;
+    height: 46px;
+    border-radius: 5px;
+    background: #f4e8d4;
+  }
+  .page-portfolio .collection-copy nav a > .collection-link-arrow {
+    color: inherit;
+    transition: transform .15s;
+  }
+  .page-portfolio .collection-copy nav a:focus-visible {
+    outline: 2px solid #202b38;
+    outline-offset: 3px;
+  }
+}
+
+@media (min-width: 741px) and (hover: hover) {
+  .page-portfolio .collection-copy nav a:hover {
+    background: #fffdf7;
+    box-shadow: 0 3px 0 #202b382e, 0 4px 10px #202b381a;
+  }
+  .page-portfolio .collection-copy nav a:hover .collection-link-arrow { transform: translateX(2px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .page-content :is(.offer-details > summary, .case-details > summary, .about-details > summary, .creator-history-toggle),
   .page-content :is(.offer-details > summary, .case-details > summary, .about-details > summary, .creator-history-toggle) .disclosure-mark { transition: none; }
   .page-content :is(.offer-details > summary, .case-details > summary, .about-details > summary, .creator-history-toggle):active { transform: none; }
+  .page-portfolio .collection-copy nav a,
+  .page-portfolio .collection-copy nav a > .collection-link-arrow { transition: none; }
+  .page-portfolio .collection-copy nav a:hover .collection-link-arrow { transform: none; }
 }

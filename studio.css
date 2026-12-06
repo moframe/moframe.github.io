@@ -602,3 +602,82 @@ html[lang=ja] .studio-directory-secondary a{
   .site-header { gap: 8px; }
 }
 
+@media (min-width: 741px) {
+  .desktop-forward-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 14px;
+    height: 16px;
+    flex: 0 0 14px;
+    vertical-align: middle;
+  }
+  .desktop-forward-mark::before {
+    content: "";
+    box-sizing: border-box;
+    width: 9px;
+    height: 9px;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: translateX(-1px) rotate(45deg);
+  }
+  :is(span, b)[aria-hidden="true"]:has(> .desktop-forward-mark) {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    vertical-align: middle;
+    line-height: 1;
+  }
+  :is(span, b)[aria-hidden="true"]:has(> .mobile-link-mark):not(:has(> .desktop-link-mark)) {
+    display: none;
+  }
+  .desktop-section-mark { margin-inline-start: 8px; }
+  .studio-home .studio-text-link:has(.desktop-forward-mark) { gap: 8px; }
+  .studio-home .studio-directory .studio-route-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .studio-home .studio-contact a .studio-contact-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-height: 52px;
+    padding: 12px 22px;
+    border-radius: 11px;
+    background: var(--ink);
+    color: var(--paper);
+    font: 700 16px/1.6 var(--reading);
+    letter-spacing: .02em;
+    transition: background-color .15s, color .15s;
+  }
+  .studio-home .studio-contact a:hover { text-decoration: none; }
+  .studio-home .studio-contact a:is(:hover, :focus-visible) .studio-contact-action {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .page-about .creator-work-sample > span {
+    align-items: center;
+    justify-content: start;
+    gap: 8px;
+  }
+  .page-services .offer-work-link > span {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, max-content) 14px;
+    gap: 8px;
+  }
+  .page-services .offer-work-link > span:has(.desktop-forward-mark) > b {
+    display: inline-flex;
+    color: inherit;
+  }
+  .page-sitemap .picture-copy h2 > .desktop-forward-mark { margin-inline-start: .22em; }
+  .page-sitemap .welcome-proof > a {
+    text-decoration: underline;
+    text-underline-offset: .24em;
+  }
+}
+
+@media (min-width: 741px) and (prefers-reduced-motion: reduce) {
+  .studio-home .studio-contact a .studio-contact-action { transition: none; }
+}
+
