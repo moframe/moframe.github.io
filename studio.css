@@ -395,7 +395,8 @@ html[lang=ja] .studio-directory-secondary a{
 }
 
 .mobile-link-mark,
-.mobile-youtube-mark { display: none; }
+.mobile-youtube-mark,
+.studio-explore-copy-mobile { display: none; }
 
 @media (max-width: 900px) {
   .site-header .main-nav.is-open > a:not(.nav-contact)::after,
@@ -412,6 +413,8 @@ html[lang=ja] .studio-directory-secondary a{
 @media (max-width: 740px) {
   .preview-ready::after { display: none; }
   .desktop-link-mark { display: none; }
+  .studio-explore-copy-desktop { display: none; }
+  .studio-explore-copy-mobile { display: inline; }
   .mobile-link-mark {
     display: inline-block;
     position: relative;
