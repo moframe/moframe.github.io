@@ -994,6 +994,58 @@ html[lang=en] .has-contact-art .contact-copy-panel h1 {
   .page-portfolio .collection-copy nav a:hover .collection-link-arrow { transform: translateX(2px); }
 }
 
+.work-social-link > svg { display: none; }
+
+@media (max-width: 740px) {
+  .work-grid .work-card > .work-links:has(.work-social-link) {
+    margin-inline: 22px;
+    column-gap: 8px;
+  }
+  .work-grid .work-card .work-social-link {
+    position: relative;
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    inline-size: 48px;
+    block-size: 44px;
+    padding: 0;
+    border: 1px solid #d6c7ae;
+    border-radius: 11px;
+    background: linear-gradient(#fffdf7, #f8ecd7);
+    box-shadow: 0 2px 0 #dbc8a9;
+    text-decoration: none;
+  }
+  .work-grid .work-card > .work-social-link { margin-top: 12px; }
+  .work-grid .work-card .work-social-link:active {
+    background: #f3e3c8;
+    box-shadow: 0 1px 0 #dbc8a9;
+  }
+  .work-social-label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .work-social-link > svg {
+    display: block;
+    inline-size: 22px;
+    block-size: 22px;
+    fill: currentColor;
+  }
+  .work-social-link > span[aria-hidden="true"] { display: none; }
+  .work-social-youtube > span[aria-hidden="true"] {
+    display: block;
+    order: 1;
+    margin: 0;
+    font-size: 11px;
+    line-height: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .page-content :is(.offer-details > summary, .case-details > summary, .about-details > summary, .creator-history-toggle),
   .page-content :is(.offer-details > summary, .case-details > summary, .about-details > summary, .creator-history-toggle) .disclosure-mark { transition: none; }

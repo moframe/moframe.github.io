@@ -598,6 +598,15 @@ html[lang=ja] .studio-directory-secondary a{
     opacity: 1;
     pointer-events: none;
   }
+  .studio-home .studio-about:is(:hover, :has(.studio-text-link:is(:active, :focus-visible))) .studio-about-image,
+  .studio-home .studio-directory a.studio-route:active .studio-route-image {
+    transform: rotate(0) translateY(-15px);
+    opacity: 1;
+  }
+  .studio-home .studio-about:has(.studio-text-link:active) .studio-about-image,
+  .studio-home .studio-directory a.studio-route:active .studio-route-image {
+    transition-duration: .12s;
+  }
   .studio-home .studio-about .studio-text-link {
     margin-block-start: auto;
     padding: 0 0 5px;
