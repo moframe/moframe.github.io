@@ -397,7 +397,8 @@ html[lang=ja] .studio-directory-secondary a{
 
 .mobile-link-mark,
 .mobile-youtube-mark,
-.studio-explore-copy-mobile { display: none; }
+.studio-explore-copy-mobile,
+.studio-work-catalog { display: none; }
 
 @media (max-width: 900px) {
   .site-header .main-nav.is-open > a:not(.nav-contact)::after,
@@ -417,6 +418,38 @@ html[lang=ja] .studio-directory-secondary a{
   .desktop-link-mark { display: none; }
   .studio-explore-copy-desktop { display: none; }
   .studio-explore-copy-mobile { display: inline; }
+  .studio-home .studio-reel-caption .studio-explore {
+    --button-top: #202946d9;
+    --button-face: #131a35e0;
+    --button-base: #090d2473;
+    --button-border: #ffffff75;
+    --button-label: #fff;
+    gap: 6px;
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .studio-home .studio-explore > .desktop-section-mark { display: inline; }
+  .studio-home .studio-explore > .mobile-link-mark { display: none; }
+
+  /* Let the top of the navy section cover the scroll padding above the fragment. */
+  .studio-home .studio-selected { scroll-margin-top: -32px; }
+  .studio-home .studio-section-heading { margin-bottom: 20px; }
+  .studio-home .studio-section-heading > .studio-text-link { display: none; }
+  .studio-work-catalog { display: block; margin-top: 26px; }
+  .studio-home .studio-work-catalog .button {
+    --button-top: #fffdf7;
+    --button-face: #fff1da;
+    --button-label: var(--ink);
+    --button-base: #c6aa88;
+    --button-border: #ffffff80;
+    gap: 9px;
+    min-height: 46px;
+    padding: 10px 16px;
+    margin: 0;
+    font-size: 14px;
+  }
   .mobile-link-mark {
     display: inline-block;
     position: relative;
