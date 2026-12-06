@@ -17,7 +17,11 @@
 .project-overview-action{margin-top:17px;font-size:13px;font-weight:700;border-bottom:1px solid var(--ink);padding-bottom:3px}
 .project-overview-action>span{margin-left:12px}
 #yushu-dragons,#tubervision{scroll-margin-top:25px}
-.project-related{display:flex;align-items:center;justify-content:flex-end;gap:24px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.project-related {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-start: 12px;
+}
 
 
 
@@ -25,6 +29,18 @@
 
 
 
-.project-overview-return{font-size:13px;text-decoration:underline;text-underline-offset:5px;white-space:nowrap}
-@media(max-width:800px){.project-overview-grid{grid-template-columns:1fr;gap:12px}.project-overview-card{grid-template-columns:86px minmax(0,1fr);padding:12px;gap:16px}.project-overview-image img{height:116px}.project-overview-copy>strong{font-size:19px;margin:4px 0}.project-overview-action{margin-top:8px}.project-related{align-items:stretch;flex-direction:column;gap:18px}.project-overview-return{align-self:flex-end}}
+.project-overview-return {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  white-space: nowrap;
+}
+@media(max-width:800px){.project-overview-grid{grid-template-columns:1fr;gap:12px}.project-overview-card{grid-template-columns:86px minmax(0,1fr);padding:12px;gap:16px}.project-overview-image img{height:116px}.project-overview-copy>strong{font-size:19px;margin:4px 0}.project-overview-action{margin-top:8px}}
+@media (max-width: 740px) {
+  .project-related { justify-content: center; }
+}
 @media(max-width:400px){.project-overview-card{grid-template-columns:70px minmax(0,1fr);gap:12px}.project-overview-copy>strong{font-size:17px}.project-overview-description{font-size:12px}.project-overview-copy .eyebrow{font-size:9px}}

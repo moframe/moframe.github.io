@@ -847,6 +847,14 @@ html[lang=ja] .studio-directory-secondary a{
   .studio-intro-credit { display: none; }
   .studio-intro-services { justify-self: start; font-size: 13px; }
   .studio-about-credit { display: block; margin-block-start: 8px; font-size: 12px; }
+  .studio-home #studio-about-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   .studio-home .studio-about-image { inset-block-start: calc(31% + 32px); }
 }
 
