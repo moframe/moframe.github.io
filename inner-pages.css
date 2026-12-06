@@ -673,10 +673,20 @@ html[lang=en] body:not(.studio-home){--body-reading:Arial,Helvetica,sans-serif}
   .page-portfolio .portfolio-collections{align-items:start}.page-portfolio .collection-copy nav{min-height:0}.page-portfolio .collection-display-word{font-size:clamp(29px,9vw,42px)}
   .page-content>.page-heading:not(.services-heading){border-radius:24px}.portfolio-client{width:100%;border-radius:24px;padding:25px 22px;font-size:17px;gap:18px}
 }
-.page-content [data-preview] .preview-backdrop{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;object-position:center;filter:blur(18px) brightness(.32);opacity:1;z-index:0;pointer-events:none;border:0;transform:none}
+.page-content :is([data-preview], .portrait-preview) .preview-backdrop{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;object-position:center;filter:blur(18px) brightness(.32);opacity:1;z-index:0;pointer-events:none;border:0;transform:none}
 .page-content .portrait-preview{background:#181c36}
 .page-content .portrait-preview>img:not(.preview-backdrop),.page-content .portrait-preview .preview-frame>img:not(.preview-backdrop){object-fit:contain;object-position:center;z-index:1}
 .page-content .portrait-preview .hover-preview{object-fit:contain;object-position:center;z-index:2}
+.work-grid .work-image.portrait-preview:not([data-preview]) .round-play {
+  display: grid;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #181c36e0;
+  color: var(--paper);
+  font-size: 12px;
+}
 .page-about .about-inner{border:0;border-radius:30px;overflow:hidden;box-shadow:0 5px 0 #202b380c,0 18px 30px #202b3820}
 @media(min-width:741px){.about-photo{position:relative;display:block;min-height:620px}.about-photo img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover}}
 @media(max-width:740px){.page-about .about-inner{border-radius:24px}}
@@ -994,12 +1004,14 @@ html[lang=en] .has-contact-art .contact-copy-panel h1 {
   .page-portfolio .collection-copy nav a:hover .collection-link-arrow { transform: translateX(2px); }
 }
 
-.work-social-link > svg { display: none; }
+.work-social-link > svg,
+.work-social-name { display: none; }
 
 @media (max-width: 740px) {
   .work-grid .work-card > .work-links:has(.work-social-link) {
     margin-inline: 22px;
     column-gap: 8px;
+    flex-wrap: wrap;
   }
   .work-grid .work-card .work-social-link {
     position: relative;
@@ -1007,10 +1019,9 @@ html[lang=en] .has-contact-art .contact-copy-panel h1 {
     align-self: flex-start;
     align-items: center;
     justify-content: center;
-    gap: 3px;
-    inline-size: 48px;
-    block-size: 44px;
-    padding: 0;
+    gap: 6px;
+    min-block-size: 44px;
+    padding: 7px 10px;
     border: 1px solid #d6c7ae;
     border-radius: 11px;
     background: linear-gradient(#fffdf7, #f8ecd7);
@@ -1032,17 +1043,18 @@ html[lang=en] .has-contact-art .contact-copy-panel h1 {
   }
   .work-social-link > svg {
     display: block;
-    inline-size: 22px;
-    block-size: 22px;
+    flex: 0 0 18px;
+    inline-size: 18px;
+    block-size: 18px;
     fill: currentColor;
   }
-  .work-social-link > span[aria-hidden="true"] { display: none; }
-  .work-social-youtube > span[aria-hidden="true"] {
-    display: block;
-    order: 1;
-    margin: 0;
-    font-size: 11px;
-    line-height: 1;
+  .work-social-link > span[aria-hidden="true"]:not(.work-social-name) { display: none; }
+  .work-social-link > .work-social-name {
+    display: inline;
+    font-size: 13px;
+    line-height: 1.3;
+    font-weight: 700;
+    white-space: nowrap;
   }
 }
 
