@@ -606,10 +606,17 @@ html[lang=ja] .studio-directory-secondary a{
 }
 
 @media (min-width: 741px) {
+  .studio-home { --studio-grid-inset: 6%; }
   .studio-home .studio-about {
-    grid-template-columns: max-content minmax(0, 1fr);
-    column-gap: clamp(32px, 5.7vw, 110px);
+    width: 100%;
+    max-width: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
     align-items: start;
+    padding-block: clamp(56px, 5.6vw, 112px) clamp(44px, 4.4vw, 88px);
+  }
+  .studio-home :is(.studio-about > *, .studio-directory a.studio-route) {
+    padding-inline: var(--studio-grid-inset);
   }
   .studio-home .studio-about .studio-label { padding-top: 0; }
   .studio-about-brand { display: none; }
@@ -656,17 +663,19 @@ html[lang=ja] .studio-directory-secondary a{
     flex-shrink: 0;
     min-height: 52px;
     padding: 12px 22px;
-    border-radius: 11px;
-    background: var(--ink);
+    border: 1px solid #ffffff45;
+    border-radius: 13px;
+    background: linear-gradient(180deg, #ffffff21, transparent 53%, #080d261c) #242c4c;
+    box-shadow: inset 0 1px 0 #ffffff38, 0 3px 0 #10162d, 0 8px 15px #181c363b;
     color: var(--paper);
     font: 700 16px/1.6 var(--reading);
     letter-spacing: .02em;
-    transition: background-color .15s, color .15s;
+    transition: background-color .15s, color .15s, box-shadow .15s, transform .15s;
   }
   .studio-home .studio-contact a:hover { text-decoration: none; }
-  .studio-home .studio-contact a:is(:hover, :focus-visible) .studio-contact-action {
-    background: var(--paper);
-    color: var(--ink);
+  .studio-home .studio-contact a:focus-visible .studio-contact-action {
+    outline: 2px solid var(--paper);
+    outline-offset: 4px;
   }
   .page-about .creator-work-sample > span {
     align-items: center;
@@ -689,7 +698,25 @@ html[lang=ja] .studio-directory-secondary a{
   }
 }
 
+@media (min-width: 741px) and (hover: hover) {
+  .studio-home .studio-contact .studio-contact-copy:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: .14em;
+  }
+  .studio-home .studio-contact a .studio-contact-action:hover {
+    background-color: var(--paper);
+    box-shadow: inset 0 1px 0 #ffffffc0, 0 3px 0 #c9ad8c, 0 8px 15px #181c363b;
+    color: var(--ink);
+  }
+  .studio-home .studio-contact a:active .studio-contact-action:hover {
+    box-shadow: inset 0 1px 3px #10162d28, 0 1px 0 #c9ad8c, 0 3px 8px #181c362f;
+    transform: translateY(2px);
+  }
+}
+
 @media (min-width: 741px) and (prefers-reduced-motion: reduce) {
   .studio-home .studio-contact a .studio-contact-action { transition: none; }
+  .studio-home .studio-contact a:active .studio-contact-action:hover { transform: none; }
 }
 
