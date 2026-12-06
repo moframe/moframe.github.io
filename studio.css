@@ -833,9 +833,25 @@ html[lang=ja] .studio-directory-secondary a{
   font: 600 clamp(14px, 1vw, 17px)/1.5 var(--reading);
 }
 .studio-intro-credit, .studio-about-credit { letter-spacing: .085em; }
-.studio-intro-credit { grid-area: credit; }
+.studio-intro-credit { grid-area: credit; justify-self: start; }
 .studio-intro-services { grid-area: services; justify-self: end; }
 .studio-about-credit { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.studio-intro-credit, .studio-intro-services) {
+    animation: studio-caption-wipe 5.6s ease-in-out infinite;
+  }
+}
+
+@media (min-width: 741px) {
+  .studio-intro-services { animation-delay: 160ms; }
+}
+
+@keyframes studio-caption-wipe {
+  0%, 92%, 100% { clip-path: inset(-.2em 0); }
+  95% { clip-path: inset(-.2em 0 -.2em 100%); }
+  95.2% { clip-path: inset(-.2em 100% -.2em 0); }
+}
 
 @media (max-width: 740px) {
   .studio-home .studio-intro { padding-block: 12px 8px; }
