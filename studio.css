@@ -839,7 +839,7 @@ html[lang=ja] .studio-directory-secondary a{
 
 @media (prefers-reduced-motion: no-preference) {
   :is(.studio-intro-credit, .studio-intro-services) {
-    animation: studio-caption-wipe 5.6s ease-in-out infinite;
+    animation: studio-caption-wipe 4.4s ease-in-out infinite;
   }
 }
 
@@ -848,9 +848,9 @@ html[lang=ja] .studio-directory-secondary a{
 }
 
 @keyframes studio-caption-wipe {
-  0%, 92%, 100% { clip-path: inset(-.2em 0); }
-  95% { clip-path: inset(-.2em 0 -.2em 100%); }
-  95.2% { clip-path: inset(-.2em 100% -.2em 0); }
+  0%, 90%, 100% { clip-path: inset(-.2em 0); }
+  94% { clip-path: inset(-.2em 0 -.2em 100%); }
+  94.2% { clip-path: inset(-.2em 100% -.2em 0); }
 }
 
 @media (max-width: 740px) {
