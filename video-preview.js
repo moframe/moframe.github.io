@@ -110,9 +110,8 @@
     stop();
     cards.forEach(card => {
       const mobile = touch.matches;
-      card.dataset.previewLabel = mobile
-        ? (english ? '1s silent preview' : '1秒・無音プレビュー')
-        : (english ? '5s silent preview' : '5秒・無音プレビュー');
+      const seconds = mobile ? '1' : (card.dataset.previewSeconds || '5');
+      card.dataset.previewLabel = english ? `${seconds}s silent preview` : `${seconds}秒・無音プレビュー`;
       card.classList.toggle('preview-ready', enabled() && (mobile ? mobileCard(card) : pointer.matches));
     });
   };
@@ -146,7 +145,6 @@
     }
   });
   cards.forEach(card => {
-    card.dataset.previewLabel = english ? '5s silent preview' : '5秒・無音プレビュー';
     card.addEventListener('pointerenter', event => {
       if (event.pointerType === 'mouse' && pointer.matches && !touch.matches) start(card);
     });
