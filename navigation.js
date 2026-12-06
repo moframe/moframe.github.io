@@ -18,22 +18,27 @@
   if (document.body.classList.contains('studio-home')) return;
   const id = location.hash.slice(1);
   const mobileMapReturn = mobile.matches && targets.has(id);
-  const desktopShortPage = !mobile.matches && (id === 'contact-details' || id === 'bianca');
-  if (!mobileMapReturn && !desktopShortPage) return;
-  const target = document.getElementById(id);
+  const desktopCards = new Map([
+    ['contact-details', {selector: '.contact-inner', inset: 24}],
+    ['about-summary', {selector: '.about-inner', inset: 24}],
+    ['bianca', {selector: '.award-card', inset: 64}],
+  ]);
+  const desktopCard = mobile.matches ? null : desktopCards.get(id);
+  if (!mobileMapReturn && !desktopCard) return;
+  const anchor = document.getElementById(id);
+  // Desktop visitors arrive at the whole card. Mobile links keep their text anchors.
+  const target = desktopCard ? anchor?.closest(desktopCard.selector) : anchor;
   const header = document.querySelector('.site-header');
   if (!target || !header) return;
   const spacer = document.createElement('div');
   spacer.setAttribute('aria-hidden', 'true');
   spacer.dataset.mapReturnSpace = '';
-  const spacerHost = (desktopShortPage && document.querySelector('.site-footer')) || document.body;
+  const spacerHost = (desktopCard && document.querySelector('.site-footer')) || document.body;
   spacerHost.append(spacer);
   const layout = () => {
-    const offset = mobileMapReturn ? header.getBoundingClientRect().height + 12 :
-      (parseFloat(getComputedStyle(document.documentElement).scrollPaddingBlockStart) || 0) +
-      (parseFloat(getComputedStyle(target).scrollMarginBlockStart) || 0);
+    const offset = desktopCard?.inset ?? (header.getBoundingClientRect().height + 12);
     const desired = Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset);
-    const pageHeight = desktopShortPage ? document.body.getBoundingClientRect().bottom + window.scrollY :
+    const pageHeight = desktopCard ? document.body.getBoundingClientRect().bottom + window.scrollY :
       document.documentElement.scrollHeight;
     const baseHeight = pageHeight - spacer.getBoundingClientRect().height;
     // Short pages need enough room after the target for the browser to align it.
@@ -51,7 +56,7 @@
       window.scrollTo({top: layout(), behavior: 'instant'});
     }
   };
-  if (desktopShortPage) align();
+  if (desktopCard) align();
   requestAnimationFrame(align);
   window.addEventListener('pageshow', event => { if (!event.persisted) align(); });
   document.fonts?.ready.then(align);
