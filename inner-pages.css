@@ -1130,10 +1130,35 @@ html[lang=en] .has-contact-art .contact-copy-panel h1 {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-block-start: 14px;
+  margin-block-start: 8px;
+}
+.works-follow .works-follow-links .work-social-link {
+  inline-size: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: none;
+}
+.works-follow .works-follow-links .work-social-link:hover { background: #f1e6d5; }
+.works-follow .works-follow-links .work-social-link:active { background: #eadbc4; }
+.works-follow-links .work-social-name { display: none; }
+.works-follow-links .work-social-link > svg {
+  flex-basis: 22px;
+  inline-size: 22px;
+  block-size: 22px;
 }
 
 @media (max-width: 740px) {
+  #about-summary:target .about-photo > img {
+    height: auto;
+    aspect-ratio: 1.08;
+    object-position: center 54%;
+  }
+  #about-summary:target .about-copy .eyebrow {
+    font-size: clamp(18px, 6vw, 26px);
+  }
   .works-follow {
     grid-template-columns: minmax(0, 1fr);
     gap: 13px;
@@ -1305,25 +1330,6 @@ html[lang=en] .has-contact-art .contact-copy-panel h1 {
   .page-sitemap .welcome-proof--buttons strong + span {
     color: #ddddeb;
     font-size: 13px;
-  }
-
-  .works-follow .works-follow-links { margin-block-start: 8px; }
-  .works-follow .works-follow-links .work-social-link {
-    inline-size: 44px;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    border-radius: 8px;
-    background: transparent;
-    box-shadow: none;
-  }
-  .works-follow .works-follow-links .work-social-link:hover { background: #f1e6d5; }
-  .works-follow .works-follow-links .work-social-link:active { background: #eadbc4; }
-  .works-follow-links .work-social-name { display: none; }
-  .works-follow-links .work-social-link > svg {
-    flex-basis: 22px;
-    inline-size: 22px;
-    block-size: 22px;
   }
 
   html:has(.sitemap-featured-work:target) { scroll-padding-block-start: 24px; }
