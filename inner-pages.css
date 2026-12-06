@@ -1058,6 +1058,88 @@ html[lang=en] .has-contact-art .contact-copy-panel h1 {
   }
 }
 
+.page-sitemap .sitemap-proof-mobile,
+.detail-mobile-copy {
+  display: none;
+}
+
+@media (max-width: 740px) {
+  .page-sitemap .welcome-proof--mobile-rows {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 5px 0;
+  }
+  .page-sitemap .welcome-proof--mobile-rows > a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17px;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 10px 12px 10px 18px;
+    border-top: 1px solid transparent;
+    text-decoration: none;
+  }
+  .page-sitemap .welcome-proof--mobile-rows > a + a {
+    border-top-color: #ffffff26;
+  }
+  .page-sitemap .welcome-proof--mobile-rows > a:active {
+    background: #ffffff12;
+  }
+  .page-sitemap .welcome-proof--mobile-rows > a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+  }
+  .page-sitemap .welcome-proof--mobile-rows .mobile-link-mark {
+    --chevron-size: 11px;
+    --chevron-stroke: 2.5px;
+    width: 17px;
+    height: 20px;
+  }
+  .page-sitemap .sitemap-proof-desktop,
+  :is(.case-detail-copy, .about-detail-copy) > .detail-desktop-copy {
+    display: none;
+  }
+  .page-sitemap .sitemap-proof-mobile {
+    display: block;
+  }
+  .page-sitemap .welcome-proof--mobile-rows .sitemap-proof-mobile {
+    display: grid;
+    gap: 2px;
+    line-height: 1.4;
+  }
+  .page-sitemap .welcome-proof--mobile-rows .sitemap-proof-mobile > strong {
+    margin: 0;
+    color: inherit;
+    font-size: 16px;
+  }
+  .page-sitemap .welcome-proof--mobile-rows .sitemap-proof-mobile > span {
+    font-size: 13px;
+    color: #ddddeb;
+  }
+  .detail-mobile-copy {
+    display: grid;
+    gap: 20px;
+    font: 500 16px/1.8 var(--body-reading);
+  }
+  .detail-mobile-copy :is(h2, h4) {
+    margin: 0 0 6px;
+    font: 700 17px/1.5 var(--body-reading);
+  }
+  .detail-mobile-copy p {
+    margin: 0;
+    font: inherit;
+  }
+  .detail-mobile-copy ul {
+    margin: 0;
+    padding-inline-start: 1.3em;
+    list-style: disc;
+  }
+  .detail-mobile-copy li + li {
+    margin-block-start: 3px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .page-content :is(.offer-details > summary, .case-details > summary, .about-details > summary, .creator-history-toggle),
   .page-content :is(.offer-details > summary, .case-details > summary, .about-details > summary, .creator-history-toggle) .disclosure-mark { transition: none; }
