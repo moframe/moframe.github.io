@@ -449,6 +449,10 @@ html[lang=ja] .studio-directory-secondary a{
     font-size: 14px;
   }
   .studio-home .studio-work-catalog .button {
+    --button-top: #ff9b70;
+    --button-face: var(--orange-bright);
+    --button-base: #bc502c;
+    --button-border: #ffd2b6cc;
     min-height: 46px;
     padding: 10px 16px;
     margin: 0;
@@ -730,6 +734,15 @@ html[lang=ja] .studio-directory-secondary a{
   }
   .desktop-section-mark { margin-inline-start: 8px; }
   .studio-home .studio-text-link:has(.desktop-forward-mark) { gap: 8px; }
+  .studio-home .studio-about .studio-text-link {
+    gap: 12px;
+    min-height: 52px;
+    font-size: clamp(18px, 1.35vw, 22px);
+  }
+  .studio-home .studio-about .desktop-forward-mark::before {
+    width: 11px;
+    height: 11px;
+  }
   .studio-home .studio-directory .studio-route-title {
     display: inline-flex;
     align-items: center;
