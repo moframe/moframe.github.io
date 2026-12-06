@@ -4,10 +4,12 @@
   const targets = new Set(['map-about', 'map-contact', 'map-client-work', 'map-award', 'map-portfolio', 'map-services']);
   // Leave Back/Forward restoration to the browser, including bfcache restores.
   if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
-  const links = [...document.querySelectorAll('.map-return, .brand')].map(link => ({link, href: link.getAttribute('href')}));
+  const links = [...document.querySelectorAll('.map-return, .brand, .picture-map a[data-mobile-fragment]')]
+    .map(link => ({link, href: link.getAttribute('href')}));
   const updateLinks = () => links.forEach(({link, href}) => {
-    const hash = link.classList.contains('map-return') ? link.dataset.mapTarget : 'home-top';
-    link.setAttribute('href', mobile.matches && (hash === 'home-top' || targets.has(hash)) ? `${href}#${hash}` : href);
+    const fragment = link.dataset.mobileFragment;
+    const hash = fragment ?? (link.classList.contains('map-return') ? link.dataset.mapTarget : 'home-top');
+    link.setAttribute('href', mobile.matches && (fragment || hash === 'home-top' || targets.has(hash)) ? `${href}#${hash}` : href);
   });
   updateLinks();
   mobile.addEventListener('change', updateLinks);
