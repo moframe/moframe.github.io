@@ -398,7 +398,8 @@ html[lang=ja] .studio-directory-secondary a{
 .mobile-link-mark,
 .mobile-youtube-mark,
 .studio-explore-copy-mobile,
-.studio-work-catalog { display: none; }
+.studio-work-catalog,
+.studio-project-detail { display: none; }
 
 @media (max-width: 900px) {
   .site-header .main-nav.is-open > a:not(.nav-contact)::after,
@@ -438,17 +439,29 @@ html[lang=ja] .studio-directory-secondary a{
   .studio-home .studio-section-heading { margin-bottom: 20px; }
   .studio-home .studio-section-heading > .studio-text-link { display: none; }
   .studio-work-catalog { display: block; margin-top: 26px; }
-  .studio-home .studio-work-catalog .button {
+  .studio-home :is(.studio-work-catalog .button, .studio-project .studio-project-detail) {
     --button-top: #fffdf7;
     --button-face: #fff1da;
     --button-label: var(--ink);
     --button-base: #c6aa88;
     --button-border: #ffffff80;
     gap: 9px;
+    font-size: 14px;
+  }
+  .studio-home .studio-work-catalog .button {
     min-height: 46px;
     padding: 10px 16px;
     margin: 0;
-    font-size: 14px;
+  }
+  .studio-home .studio-project-meta > a { display: none; }
+  .studio-home .studio-project .studio-project-detail {
+    display: inline-flex;
+    min-height: 44px;
+    padding: 8px 14px;
+    margin: 14px 0 0;
+  }
+  .studio-project-detail > .mobile-link-mark {
+    --chevron-size: 8px;
   }
   .mobile-link-mark {
     display: inline-block;
