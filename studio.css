@@ -603,6 +603,15 @@ html[lang=ja] .studio-directory-secondary a{
 }
 
 @media (min-width: 741px) {
+  .studio-home .studio-about {
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: clamp(32px, 5.7vw, 110px);
+    align-items: start;
+  }
+  .studio-home .studio-about .studio-label { padding-top: 0; }
+  .studio-about-brand { display: none; }
+  .studio-about-display { display: block; }
+
   .desktop-forward-mark {
     display: inline-grid;
     place-items: center;
