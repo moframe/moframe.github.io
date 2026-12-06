@@ -816,3 +816,37 @@ html[lang=ja] .studio-directory-secondary a{
   .studio-home .studio-contact a:active .studio-contact-action:hover { transform: none; }
 }
 
+.studio-intro-copy {
+  display: grid;
+  grid-template-areas: "credit services" "heading heading";
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: clamp(12px, 1.25vw, 24px) 24px;
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+}
+.studio-intro-copy .studio-message { grid-area: heading; }
+.studio-intro-credit, .studio-intro-services, .studio-about-credit {
+  margin: 0;
+  color: var(--ink);
+  font: 600 clamp(14px, 1vw, 17px)/1.5 var(--reading);
+}
+.studio-intro-credit, .studio-about-credit { letter-spacing: .085em; }
+.studio-intro-credit { grid-area: credit; }
+.studio-intro-services { grid-area: services; justify-self: end; }
+.studio-about-credit { display: none; }
+
+@media (max-width: 740px) {
+  .studio-home .studio-intro { padding-block: 12px 8px; }
+  .studio-intro-copy {
+    grid-template-areas: "heading" "services";
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+  }
+  .studio-intro-credit { display: none; }
+  .studio-intro-services { justify-self: start; font-size: 13px; }
+  .studio-about-credit { display: block; margin-block-start: 8px; font-size: 12px; }
+  .studio-home .studio-about-image { inset-block-start: calc(31% + 32px); }
+}
+

@@ -137,21 +137,4 @@
   document.querySelectorAll('.work-image img, .award-video img').forEach(img => img.addEventListener('error', () => {
     img.hidden = true; img.parentElement.classList.add('image-unavailable');
   }));
-  // Only a public responder link belongs in this file; never store recipient addresses or credentials.
-  const rawFormUrl = window.MOFRAME_CONFIG?.contactFormUrl;
-  if (rawFormUrl && document.querySelector('[data-contact-link]')) {
-    try {
-      const url = new URL(rawFormUrl);
-      const validForm = url.protocol === 'https:' && !url.username && !url.password && !url.port &&
-        ((url.hostname === 'docs.google.com' && /^\/forms\/d\/e\/[A-Za-z0-9_-]+\/viewform$/.test(url.pathname)) ||
-         (url.hostname === 'forms.gle' && /^\/[A-Za-z0-9]+$/.test(url.pathname)));
-      if (!validForm) throw new Error('A public Google Forms responder URL is required.');
-      const link = document.querySelector('[data-contact-link]');
-      link.href = url.href; link.hidden = false;
-      document.querySelector('[data-contact-pending]').hidden = true;
-      document.querySelector('[data-contact-login]').hidden = false;
-    } catch {
-      // Keep the working Instagram fallback until a valid responder URL has been configured.
-    }
-  }
 })();
