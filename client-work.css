@@ -44,3 +44,29 @@
   .project-related { justify-content: center; }
 }
 @media(max-width:400px){.project-overview-card{grid-template-columns:70px minmax(0,1fr);gap:12px}.project-overview-copy>strong{font-size:17px}.project-overview-description{font-size:12px}.project-overview-copy .eyebrow{font-size:9px}}
+
+@font-face {
+  font-family: 'Klee One Inquiry';
+  src: url('assets/fonts/KleeOne-Inquiry-Semibold.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Fraunces Inquiry';
+  src: url('assets/fonts/Fraunces-Inquiry-Semibold.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+#client-work-inquiry-title:lang(ja) {
+  font-family: 'Klee One Inquiry', var(--reading);
+  font-weight: 600;
+}
+
+#client-work-inquiry-title:lang(en) {
+  font-family: 'Fraunces Inquiry', var(--reading);
+  font-weight: 600;
+}
