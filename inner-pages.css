@@ -1223,6 +1223,15 @@ html[lang=en] .has-contact-art .contact-copy-panel h1 {
   html:has(:is(#about-summary, #contact-details, #project-overview, #bianca, #portfolio-collections, #service-choices):target) {
     scroll-padding-block-start: 20px;
   }
+  html:has(.page-award #award:target) {
+    scroll-padding-block-start: clamp(24px, 100dvh - 730px, 190px);
+  }
+}
+
+@media (741px <= width <= 900px) {
+  html:has(.page-award #award:target) {
+    scroll-padding-block-start: clamp(24px, 100dvh - 800px, 190px);
+  }
 }
 
 @media (max-width: 740px) {

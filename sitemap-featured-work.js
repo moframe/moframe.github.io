@@ -1,6 +1,7 @@
 (() => {
   'use strict';
-  if (new URLSearchParams(location.search).get('from') !== 'sitemap') return;
+  const source = new URLSearchParams(location.search).get('from');
+  if (source !== 'sitemap' && source !== 'home') return;
 
   const anchor = location.hash;
   const card = document.getElementById(anchor.slice(1));
