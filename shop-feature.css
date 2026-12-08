@@ -1,0 +1,18 @@
+.shop-section--loof {
+  min-height: 0;
+  margin-block-start: clamp(24px, 4vw, 56px);
+  scroll-margin-top: 24px;
+}
+
+.shop-section--loof .shop-copy h2 {
+  margin-block: 16px 18px;
+  font: 700 clamp(25px, 3vw, 42px)/1.45 var(--reading);
+  letter-spacing: .015em;
+  text-wrap: balance;
+}
+
+.shop-section--loof .shop-art img { display: block; }
+
+@media (max-width: 740px) {
+  .shop-section--loof { grid-template-columns: minmax(0, 1fr); }
+}
