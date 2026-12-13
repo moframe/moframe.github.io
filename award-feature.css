@@ -16,12 +16,6 @@ html:has(#christmas-matrix:target) {
   line-height: 1.3;
 }
 
-.award-matrix .award-copy h2 > span {
-  display: inline-block;
-  font-size: clamp(15px, 1.35vw, 21px);
-  white-space: nowrap;
-}
-
 .award-matrix-meta {
   display: flex;
   flex-wrap: wrap;
