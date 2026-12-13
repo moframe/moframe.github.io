@@ -15,11 +15,12 @@
   let visible = false;
   let attempted = false, revision = 0;
   let resumeTime = 0;
-  let desktopSrc = video.dataset.src;
+  const desktop = {src: video.dataset.src, fallback: video.dataset.fallbackSrc};
+  const mobile = {src: video.dataset.mobileSrc, fallback: video.dataset.mobileFallbackSrc};
   let playbackRequested = false;
   video.muted = true;
   video.defaultMuted = true;
-  const sourceForViewport = () => portrait.matches && video.dataset.mobileSrc ? video.dataset.mobileSrc : desktopSrc;
+  const reelForViewport = () => portrait.matches && mobile.src ? mobile : desktop;
   const syncPoster = () => {
     const poster = portrait.matches ? video.dataset.mobilePoster : video.dataset.desktopPoster;
     if (poster) video.poster = poster;
@@ -48,7 +49,7 @@
   const start = async () => {
     playbackRequested = true;
     const request = ++revision;
-    const source = sourceForViewport();
+    const source = reelForViewport().src;
     if (video.getAttribute('src') !== source) {
       video.src = source;
       if (resumeTime > 0) video.currentTime = resumeTime;
@@ -80,7 +81,7 @@
     resumeTime = 0;
     syncPoster();
     if (loaded) {
-      video.src = sourceForViewport();
+      video.src = reelForViewport().src;
       video.load();
       if (resume && !document.hidden) start();
     }
@@ -97,10 +98,10 @@
   video.addEventListener('ended', () => { playbackRequested = false; video.currentTime = 0; video.muted = true; sync(); });
   video.addEventListener('error', () => {
     if (!video.hasAttribute('src')) return;
-    // Try the identical GitHub video once, only on a desktop media error.
-    const fallback = video.dataset.fallbackSrc;
-    if (fallback && desktopSrc !== fallback && video.getAttribute('src') === desktopSrc) {
-      desktopSrc = fallback;
+    // Retry the matching GitHub copy once, independently for each orientation.
+    const reel = reelForViewport();
+    if (reel.fallback && reel.src !== reel.fallback && video.getAttribute('src') === reel.src) {
+      reel.src = reel.fallback;
       if (video.readyState) resumeTime = video.currentTime;
       if (playbackRequested && visible && !document.hidden && !waitingForNotice) start();
       else sync();
