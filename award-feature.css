@@ -1,0 +1,107 @@
+html:has(#christmas-matrix:target) {
+  scroll-padding-block-start: clamp(24px, 5vh, 64px);
+}
+
+.award-card.award-matrix {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+  gap: clamp(24px, 4vw, 64px);
+  margin-block-end: clamp(28px, 4vw, 56px);
+}
+
+.award-matrix-event,
+.award-matrix-prize {
+  display: grid;
+  gap: 4px;
+}
+
+.award-matrix-event time,
+.award-matrix-event span,
+.award-matrix-meta {
+  font-size: .9rem;
+}
+
+.award-matrix-prize {
+  margin-block: clamp(20px, 3vw, 36px);
+}
+
+.award-matrix-prize strong {
+  color: var(--orange-bright);
+  font-size: clamp(38px, 5.5vw, 88px);
+  line-height: 1.08;
+}
+
+.award-matrix-label {
+  margin-block-end: 3px;
+  font-size: .9rem;
+}
+
+.award-matrix h2 {
+  margin: 0;
+  font-size: clamp(25px, 3vw, 48px);
+  line-height: 1.22;
+  text-wrap: balance;
+}
+
+.award-matrix-description {
+  max-width: 46ch;
+  margin-block: 14px;
+}
+
+.award-matrix-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.award-matrix-media {
+  margin: 0;
+  justify-self: center;
+  width: min(100%, 296px);
+}
+
+.award-matrix-media a {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.award-matrix-media a:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 5px;
+  border-radius: 16px;
+}
+
+.award-matrix-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+
+.award-matrix-media .button {
+  --button-top: #fffdf7;
+  --button-face: #fff1da;
+  --button-label: #181c36;
+  --button-base: #c6aa88;
+  --button-border: #ffffff80;
+  min-height: 44px;
+  padding: 10px 18px;
+  font-size: .9rem;
+}
+
+@media (hover: hover) {
+  .award-matrix-media a:hover .button {
+    filter: brightness(1.07);
+  }
+}
+
+@media (max-width: 740px) {
+  .page-award .award-card.award-matrix {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .award-matrix-media {
+    width: min(100%, 240px);
+  }
+}
