@@ -14,6 +14,7 @@
   let waitingForNotice = Boolean(notice && !notice.hidden);
   let visible = false;
   let attempted = false, revision = 0;
+  let resumeTime = 0;
   video.muted = true;
   video.defaultMuted = true;
   const sourceForViewport = () => portrait.matches && video.dataset.mobileSrc ? video.dataset.mobileSrc : video.dataset.src;
@@ -45,7 +46,10 @@
   const start = async () => {
     const request = ++revision;
     const source = sourceForViewport();
-    if (video.getAttribute('src') !== source) video.src = source;
+    if (video.getAttribute('src') !== source) {
+      video.src = source;
+      if (resumeTime > 0) video.currentTime = resumeTime;
+    }
     if (video.ended) video.currentTime = 0;
     try {
       await video.play();
@@ -55,10 +59,22 @@
     }
   };
   const pause = () => { revision++; video.pause(); };
+  const stopOffscreenLoad = () => {
+    if (!video.hasAttribute('src')) return;
+    // Keep a fully buffered clip so replay doesn't cost another download.
+    const buffered = video.buffered;
+    if (buffered.length === 1 && buffered.start(0) === 0 && buffered.end(0) >= video.duration - .05) return;
+    // pause() alone can leave a large range request running behind the previews.
+    resumeTime = video.ended ? 0 : video.currentTime;
+    video.removeAttribute('src');
+    video.load();
+    sync();
+  };
   portrait.addEventListener('change', () => {
     const resume = !video.paused;
     const loaded = video.hasAttribute('src');
     pause();
+    resumeTime = 0;
     syncPoster();
     if (loaded) {
       video.src = sourceForViewport();
@@ -98,8 +114,13 @@
   }
 
   new IntersectionObserver(entries => {
-    visible = entries[0].isIntersecting && entries[0].intersectionRatio >= .35;
-    if (!visible) { pause(); return; }
+    const entry = entries[entries.length - 1];
+    visible = entry.isIntersecting && entry.intersectionRatio >= .35;
+    if (!visible) {
+      pause();
+      if (!entry.isIntersecting || entry.intersectionRatio === 0) stopOffscreenLoad();
+      return;
+    }
     tryAutoplay();
   }, {threshold:[0,.35]}).observe(video);
   document.addEventListener('visibilitychange', () => {

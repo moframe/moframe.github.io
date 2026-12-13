@@ -77,7 +77,7 @@
       active = null;
     }
   };
-  const start = (card, mobile = false) => {
+  const start = (card, mobile = false, delay = 180) => {
     if (!enabled() || document.hidden || document.querySelector('dialog[open]')) return;
     if (mobile && (!touch.matches || !mobileCard(card) || seen.has(card))) return;
     if (active === card || pending === card) return;
@@ -104,7 +104,7 @@
           }, 1000);
         } else if (active !== card) video.pause();
       } catch { if (request === revision) stop(); }
-    }, mobile ? 0 : 180);
+    }, mobile ? 0 : delay);
   };
   const updatePreference = () => {
     stop();
@@ -146,7 +146,7 @@
   });
   cards.forEach(card => {
     card.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'mouse' && pointer.matches && !touch.matches) start(card);
+      if (event.pointerType === 'mouse' && pointer.matches && !touch.matches) start(card, false, 80);
     });
     card.addEventListener('pointerleave', event => {
       if (!touch.matches && (active === card || pending === card)) stop();
