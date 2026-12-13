@@ -15,9 +15,11 @@
   let visible = false;
   let attempted = false, revision = 0;
   let resumeTime = 0;
+  let desktopSrc = video.dataset.src;
+  let playbackRequested = false;
   video.muted = true;
   video.defaultMuted = true;
-  const sourceForViewport = () => portrait.matches && video.dataset.mobileSrc ? video.dataset.mobileSrc : video.dataset.src;
+  const sourceForViewport = () => portrait.matches && video.dataset.mobileSrc ? video.dataset.mobileSrc : desktopSrc;
   const syncPoster = () => {
     const poster = portrait.matches ? video.dataset.mobilePoster : video.dataset.desktopPoster;
     if (poster) video.poster = poster;
@@ -44,6 +46,7 @@
   };
   sync();
   const start = async () => {
+    playbackRequested = true;
     const request = ++revision;
     const source = sourceForViewport();
     if (video.getAttribute('src') !== source) {
@@ -58,7 +61,7 @@
       if (request === revision) status.textContent = english ? 'Tap Play to watch' : '再生ボタンを押してご覧ください';
     }
   };
-  const pause = () => { revision++; video.pause(); };
+  const pause = () => { playbackRequested = false; revision++; video.pause(); };
   const stopOffscreenLoad = () => {
     if (!video.hasAttribute('src')) return;
     // Keep a fully buffered clip so replay doesn't cost another download.
@@ -91,8 +94,20 @@
     if (!video.muted && video.paused) start();
   });
   ['play','pause','ended','volumechange'].forEach(event => video.addEventListener(event, sync));
-  video.addEventListener('ended', () => { video.currentTime = 0; video.muted = true; sync(); });
-  video.addEventListener('error', () => { status.textContent = english ? 'Video unavailable. Please try again.' : '動画を読み込めませんでした。再度お試しください。'; });
+  video.addEventListener('ended', () => { playbackRequested = false; video.currentTime = 0; video.muted = true; sync(); });
+  video.addEventListener('error', () => {
+    if (!video.hasAttribute('src')) return;
+    // Try the identical GitHub video once, only on a desktop media error.
+    const fallback = video.dataset.fallbackSrc;
+    if (fallback && desktopSrc !== fallback && video.getAttribute('src') === desktopSrc) {
+      desktopSrc = fallback;
+      if (video.readyState) resumeTime = video.currentTime;
+      if (playbackRequested && visible && !document.hidden && !waitingForNotice) start();
+      else sync();
+      return;
+    }
+    status.textContent = english ? 'Video unavailable. Please try again.' : '動画を読み込めませんでした。再度お試しください。';
+  });
   const tryAutoplay = () => {
     if (attempted || waitingForNotice || !visible || document.hidden || reduced.matches || connection?.saveData) return;
     attempted = true;
